@@ -31,6 +31,16 @@ manage the geckon.io zone (`npx wrangler login`):
 npx wrangler deploy
 ```
 
+## The share card
+
+`www/images/og.png` is the picture that links to the site show in chats
+and social networks. It is drawn by `tools/og.swift` from the logo; after
+changing either, draw it again:
+
+```bash
+swift tools/og.swift www/images/logo.png www/images/og.png
+```
+
 ## Writing for the site
 
 `docs/brief.md` is the brief the page was written from. The interface
