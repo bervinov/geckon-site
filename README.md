@@ -8,6 +8,16 @@ The site is static: `www/index.html` and its images, with no build step.
 It is served by a Cloudflare Worker with static assets; `wrangler.jsonc`
 sets the Worker's name and binds it to the `ide.geckon.io` domain.
 
+## The browser demo
+
+`www/try/` (<https://ide.geckon.io/try/>) is a demo of geckon's interface
+that runs in the browser: a small Rust project to edit, geckon's command
+palette and file picker with the names and keys from the editor's code, a
+terminal and test runner that simulate `cargo test` from the files as
+edited, and an assistant that plays one scripted task. It calls no model
+and no server, and says so on the page. Its commands must stay ones geckon
+has; keys a browser keeps for itself (close or reopen a tab) are not shown.
+
 ## Preview
 
 Open `www/index.html` in a browser, or serve the folder:
