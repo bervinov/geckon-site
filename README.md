@@ -18,8 +18,14 @@ python3 -m http.server -d www 8080
 
 ## Deploy
 
-Needs a Cloudflare login that can manage the geckon.io zone
-(`npx wrangler login`):
+Every push to `main` deploys the site. Cloudflare Workers Builds watches
+this repository and runs `npx wrangler deploy` with the settings in
+`wrangler.jsonc`; there is no build step and no token kept in GitHub.
+Build logs are in the Cloudflare dashboard, under the `geckon-site`
+Worker's Deployments.
+
+To deploy from your own machine instead, with a Cloudflare login that can
+manage the geckon.io zone (`npx wrangler login`):
 
 ```bash
 npx wrangler deploy
