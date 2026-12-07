@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>geckon — a native code editor for macOS with an AI assistant</title>
   <meta name="description" content="geckon is a native, open-source code editor for macOS with an AI assistant built in. Not released yet: the code is on GitHub.">
-  <meta name="theme-color" content="#080808">
+  <meta name="theme-color" content="#0b0c0e">
   <link rel="canonical" href="https://ide.geckon.io/">
   <link rel="icon" type="image/png" sizes="96x96" href="images/logo-96.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -21,293 +21,282 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Grounds */
-      --bg-hero: #1e1d20;
-      --bg-body: #080809;
-      --bg-editor: #19191b;
-      --bg-sidebar: #1c1c1f;
-      --bg-bar: #17181a;
-      --bg-rule: #161618;
-
-      /* Ink */
-      --ink-page: #d7d8d9;
-      --ink-editor: #d4d6d7;
-      --ink-white: #ffffff;
-      --ink-btn: #d7dae0;
-      --ink-secondary: #818690;
-      --ink-dim: #7f848e;
-      --ink-cue: #80858e;
-      --ink-footer: #7f848c;
-
-      /* Editor chrome */
-      --border-window: #45484d;
-      --border-btn: #44484c;
-      --rule-titlebar: #3f4145;
-      --rule-statusbar: #404145;
-      --row-hover: #3a3c40;
-      --row-active-bg: #505359;
-      --row-active-border: #63666c;
-      --swatch-bg: #2c2e33;
-
-      /* Badges */
-      --badge-neutral-bg: #383a3e;
-      --badge-green-bg: #2d4a3e;
-      --badge-green-fg: #7ee787;
-      --badge-amber-bg: #4a3a2d;
-      --badge-amber-fg: #e8b478;
-      --badge-blue-bg: #2d3e5e;
-      --badge-blue-fg: #8ab4f8;
-      --badge-pink-bg: #4a2d3e;
-      --badge-pink-fg: #e89ab4;
-      --badge-yellow-bg: #4a402d;
-      --badge-yellow-fg: #e8d478;
-
-      /* Accents */
-      --accent-blue: #61afef;
-      --accent-ai: #428cca;
-      --accent-mit: #d47691;
-      --accent-heart: #d77694;
-      --accent-red: #e06c75;
-      --accent-chip: #6a6de6;
-      --accent-lime: #a6e22e;
-
-      /* Assistant */
-      --ai-bg: #1c1c1f;
-      --ai-border: #2c2e33;
-      --ai-header-rule: #333438;
-      --ai-msg-border: #2d2f34;
-      --ai-msg-bg: #202124;
-      --ai-bubble-bg: #2a2b30;
-      --ai-composer-bg: #26272b;
-      --ai-composer-border: #383a3e;
-      --ai-placeholder: #8b909a;
-      --ai-send-fg: #d6d8dc;
-      --ai-send-bg: #34363c;
-
-      /* Syntax */
-      --syn-keyword: #e06c75;
-      --syn-builtin: #98c379;
-      --syn-type: #e5c07b;
-      --syn-fn: #61afef;
-      --syn-str: #56b6c2;
-      --syn-comment: #6a737d;
-
-      /* Git */
-      --git-branch: #98c379;
-      --git-changed: #c3e88a;
-      --git-added: #52be80;
-      --git-deleted: #ed6a5e;
-      --git-conflict: #e06c75;
-
-      /* Terminal */
-      --term-bg: #1d1e21;
-      --term-border: #303136;
-      --term-title-rule: #3a3b40;
-      --term-tab-rule: #737884;
-      --term-active-tab: #3b3c42;
-      --term-plus: #3d3e44;
-      --term-divider: #303540;
-      --term-prompt: #3c3e44;
-      --term-output: #c5c8ce;
-      --term-history: #bbbbbb;
-      --term-cursor: #6c707c;
-
-      /* Roadmap & Footer */
-      --roadmap-rule: #25262a;
-      --pill-bg: #2a2b30;
-      --wordmark: #62666e;
-
-      /* Layout */
-      --measure: 1120px;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'Roboto Mono', Menlo, monospace;
+      --bg: #0b0c0e;
+      --bg-raise: #131417;
+      --bg-card: #15161a;
+      --line: #23252a;
+      --line-soft: #1b1c20;
+      --ink: #e8eaed;
+      --ink-soft: #b4b8c0;
+      --ink-dim: #80858f;
+      --lime: #cbf703;
+      --lime-ink: #10130a;
+      --blue: #61afef;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono: Menlo, 'SF Mono', ui-monospace, monospace;
+      --measure: 1160px;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg-body);
-      color: var(--ink-page);
-      font-family: var(--font-sans);
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; background: var(--bg); }
     body {
       margin: 0;
-      padding: 0;
-      background-color: var(--bg-body);
-      color: var(--ink-page);
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 16px/1.6 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
     }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    ::selection { background: rgba(203, 247, 3, .28); }
+    .wrap { width: 100%; max-width: var(--measure); margin: 0 auto; padding: 0 24px; }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    kbd {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 22px; height: 22px; padding: 0 6px;
+      border: 1px solid #2e3036; border-bottom-width: 2px; border-radius: 6px;
+      background: #18191d; color: var(--ink-soft);
+      font: 500 12px/1 var(--mono);
     }
 
-    button {
-      font-family: inherit;
-      color: inherit;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0;
+    /* ---------- Top bar ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      border-bottom: 1px solid transparent;
+      transition: background-color .2s, border-color .2s;
     }
+    .nav.scrolled {
+      background: rgba(11, 12, 14, .78);
+      -webkit-backdrop-filter: saturate(160%) blur(14px);
+      backdrop-filter: saturate(160%) blur(14px);
+      border-bottom-color: var(--line-soft);
+    }
+    .nav .wrap { height: 64px; display: flex; align-items: center; gap: 32px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; letter-spacing: -.01em; }
+    .brand img { width: 26px; height: 26px; display: block; }
+    .nav-links { display: flex; gap: 28px; margin-left: auto; font-size: 14px; color: var(--ink-dim); }
+    .nav-links a { transition: color .15s; }
+    .nav-links a:hover { color: var(--ink); }
 
-    .measure {
-      width: 100%;
-      max-width: var(--measure);
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 44px; padding: 0 20px; border-radius: 10px;
+      font-size: 15px; font-weight: 500; white-space: nowrap;
+      transition: transform .12s ease, background-color .15s, border-color .15s, color .15s, box-shadow .15s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn svg { flex: none; }
+    .btn-lime { background: var(--lime); color: var(--lime-ink); box-shadow: 0 0 0 1px rgba(203, 247, 3, .4), 0 8px 30px -8px rgba(203, 247, 3, .45); }
+    .btn-lime:hover { background: #d8ff2e; }
+    .btn-ghost { border: 1px solid #2c2e34; color: var(--ink); background: rgba(255, 255, 255, .02); }
+    .btn-ghost:hover { border-color: #444851; background: rgba(255, 255, 255, .05); }
+    .btn-sm { height: 36px; padding: 0 14px; font-size: 14px; border-radius: 8px; }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; padding: 88px 0 56px; text-align: center; isolation: isolate; }
+    main { overflow-x: clip; }
+    .hero::before {
+      content: ""; position: absolute; inset: -64px 0 -240px; z-index: -1; pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 30%, #000 20%, transparent 75%);
+      mask-image: radial-gradient(ellipse 60% 55% at 50% 30%, #000 20%, transparent 75%);
+    }
+    .hero::after {
+      content: ""; position: absolute; left: 50%; top: -120px; width: 900px; height: 520px; z-index: -1; pointer-events: none;
+      transform: translateX(-50%);
+      background: radial-gradient(closest-side, rgba(203, 247, 3, .13), transparent 70%);
+    }
+    .tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      height: 32px; padding: 0 14px 0 12px; border-radius: 999px;
+      border: 1px solid #262930; background: rgba(21, 22, 26, .7);
+      font-size: 13px; color: var(--ink-soft);
+      transition: border-color .15s;
+    }
+    .tag:hover { border-color: #3a3e46; }
+    .tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgba(203, 247, 3, .16); }
+    .tag .sep { color: #474b53; }
+    .hero h1 {
+      margin: 28px auto 0; max-width: 900px;
+      font-size: clamp(44px, 7.2vw, 84px); line-height: 1.02; font-weight: 700; letter-spacing: -.045em;
+      background: linear-gradient(180deg, #ffffff 30%, #a9adb5 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(100deg, #e4ff6b 0%, var(--lime) 45%, #8fd400 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .lede { margin: 24px auto 0; max-width: 600px; font-size: 19px; line-height: 1.55; color: var(--ink-soft); }
+    .cta { margin-top: 36px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    /* ---------- The window ---------- */
+    .stage { position: relative; padding: 8px 0 0; isolation: isolate; }
+    .stage::before {
+      content: ""; position: absolute; left: 50%; top: 4%; width: min(1100px, 90vw); height: 80%; z-index: -1; pointer-events: none;
+      transform: translateX(-50%);
+      background:
+        radial-gradient(closest-side at 30% 50%, rgba(97, 175, 239, .16), transparent),
+        radial-gradient(closest-side at 72% 50%, rgba(203, 247, 3, .10), transparent);
+      filter: blur(40px);
+    }
+    .stage > .gk {
+      width: min(1240px, calc(100vw - 48px));
       margin: 0 auto;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, .04), 0 40px 120px -20px rgba(0, 0, 0, .8), 0 20px 40px -20px rgba(0, 0, 0, .6);
     }
-
-    /* ==================== HERO ==================== */
-    .hero-wrap {
-      background: radial-gradient(ellipse 80% 55% at 50% 0%, #434545 0%, #252528 58%, #1e1d20 100%);
-      padding-bottom: 54px;
+    .hints {
+      margin: 24px auto 0; padding: 0 24px;
+      display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px 28px;
+      font-size: 14px; color: var(--ink-dim);
     }
+    .hints span { display: inline-flex; align-items: center; gap: 8px; }
+    .hints button { color: var(--ink-soft); display: inline-flex; gap: 4px; }
+    .hints button:hover kbd { border-color: var(--lime); color: var(--lime); }
 
-    /* Top bar */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 17px 0;
-      color: var(--ink-white);
-      font-size: 13px;
-      line-height: 19px;
-      font-weight: 400;
+    /* ---------- Sections ---------- */
+    .section { padding: 140px 0 0; }
+    .eyebrow { margin: 0 0 14px; font: 500 13px/1 var(--mono); color: var(--lime); letter-spacing: .02em; }
+    .sec-head { max-width: 720px; }
+    .sec-head h2, .roadmap-intro h2, .status-card h2 {
+      margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.08; font-weight: 700; letter-spacing: -.035em;
     }
+    .sec-head p.sub { margin: 18px 0 0; font-size: 18px; color: var(--ink-soft); }
 
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      min-width: 140px;
-    }
-
-    .topbar-logo {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      margin-left: -8px;
-      border-radius: 8px;
-      transition: opacity 150ms ease;
-    }
-
-    .topbar-logo:hover {
-      opacity: 0.85;
-    }
-
-    .topbar-center {
-      display: inline-flex;
-      align-items: center;
-      height: 44px;
-      padding: 0 8px;
-      transition: opacity 150ms ease;
-    }
-
-    .topbar-center:hover {
-      opacity: 0.78;
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 26px;
-      min-width: 140px;
-    }
-
-    .topbar-link {
-      display: inline-flex;
-      align-items: center;
-      height: 44px;
-      transition: opacity 150ms ease;
-    }
-
-    .topbar-link:hover {
-      opacity: 0.78;
-    }
-
-    /* Hero headline & CTA */
-    .hero-head {
-      text-align: center;
-      margin-top: 58px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .hero-title-mask {
+    .grid { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      position: relative; display: flex; flex-direction: column;
+      min-height: 248px; padding: 28px; border-radius: 16px;
+      background: linear-gradient(180deg, #16171b, #121316);
+      border: 1px solid var(--line);
       overflow: hidden;
-      padding-bottom: 6px;
+      transition: border-color .2s, transform .2s ease;
+    }
+    .card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s;
+      background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(203, 247, 3, .07), transparent 60%);
+    }
+    .card:hover { border-color: #33363d; transform: translateY(-2px); }
+    .card:hover::before { opacity: 1; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .icon {
+      width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+      background: #1d1f24; border: 1px solid #2a2d33; color: var(--lime);
+    }
+    .keys { display: flex; gap: 4px; }
+    .card h3 { margin: 24px 0 0; font-size: 19px; font-weight: 600; letter-spacing: -.015em; }
+    .card p { margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: var(--ink-dim); }
+    .card .open {
+      margin-top: auto; padding-top: 22px;
+      font: 13px/1 var(--mono); color: var(--ink-dim);
+      transition: color .15s;
+    }
+    .card .open b { font-weight: 400; color: var(--ink-soft); }
+    .card:hover .open, .card:hover .open b { color: var(--lime); }
+
+    /* ---------- Roadmap ---------- */
+    .roadmap-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
+    .roadmap-intro { position: sticky; top: 104px; }
+    .roadmap-intro p { margin: 18px 0 0; font-size: 18px; color: var(--ink-soft); max-width: 400px; }
+    .link-arrow { display: inline-flex; align-items: center; gap: 6px; margin-top: 24px; font-size: 15px; font-weight: 500; color: var(--ink); }
+    .link-arrow span { transition: transform .15s; }
+    .link-arrow:hover span { transform: translateX(3px); }
+    .link-arrow:hover { color: var(--lime); }
+    .rm { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 16px; background: #111215; overflow: hidden; }
+    .rm li {
+      display: flex; align-items: center; gap: 16px;
+      min-height: 64px; padding: 14px 22px;
+      border-top: 1px solid var(--line);
+      font-size: 15px; color: var(--ink);
+    }
+    .rm li:first-child { border-top: 0; }
+    .rm .what { flex: 1; min-width: 0; }
+    .rm li.off .what { color: var(--ink-dim); }
+    .pill {
+      flex: none; display: inline-flex; align-items: center; gap: 7px;
+      height: 26px; padding: 0 11px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 500; white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .pill.done { color: var(--lime); background: rgba(203, 247, 3, .08); border-color: rgba(203, 247, 3, .2); }
+    .pill.next { color: var(--blue); background: rgba(97, 175, 239, .08); border-color: rgba(97, 175, 239, .22); }
+    .pill.later { color: #e5c07b; background: rgba(229, 192, 123, .07); border-color: rgba(229, 192, 123, .2); }
+    .pill.no { color: #8a8f99; background: rgba(255, 255, 255, .03); border-color: #2a2c31; }
+
+    /* ---------- Release status ---------- */
+    .status-card {
+      position: relative; overflow: hidden; isolation: isolate;
+      padding: 72px 56px; border-radius: 24px; text-align: center;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, #141518, #0f1012);
+    }
+    .status-card::before {
+      content: ""; position: absolute; left: 50%; bottom: -260px; width: 760px; height: 460px; z-index: -1;
+      transform: translateX(-50%);
+      background: radial-gradient(closest-side, rgba(203, 247, 3, .16), transparent 70%);
+    }
+    .status-card img { width: 56px; height: 56px; display: block; margin: 0 auto 28px; filter: drop-shadow(0 8px 24px rgba(203, 247, 3, .35)); }
+    .status-card p { margin: 18px auto 0; max-width: 560px; font-size: 18px; color: var(--ink-soft); }
+    .status-card .cta { margin-top: 32px; }
+
+    /* ---------- Footer ---------- */
+    .foot { margin-top: 120px; border-top: 1px solid var(--line-soft); }
+    .foot .wrap { min-height: 88px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; padding-top: 24px; padding-bottom: 24px; }
+    .foot .brand { font-size: 15px; }
+    .foot .brand img { width: 20px; height: 20px; }
+    .foot .copy { font-size: 14px; color: var(--ink-dim); }
+    .foot nav { margin-left: auto; display: flex; gap: 24px; font-size: 14px; color: var(--ink-dim); }
+    .foot nav a:hover { color: var(--ink); }
+
+    /* ---------- Motion ---------- */
+    .js .rise { opacity: 0; transform: translateY(14px); }
+    .js.loaded .rise { opacity: 1; transform: none; transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+    .js.loaded .rise.d1 { transition-delay: .06s; }
+    .js.loaded .rise.d2 { transition-delay: .12s; }
+    .js.loaded .rise.d3 { transition-delay: .18s; }
+    .js.loaded .rise.d4 { transition-delay: .28s; }
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+    .js .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .rise, .js .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .card, .card:hover { transform: none; }
     }
 
-    .hero-title {
-      margin: 0;
-      font-size: 76px;
-      line-height: 84px;
-      font-weight: 500;
-      letter-spacing: -3.1px;
-      color: var(--ink-white);
-      white-space: nowrap;
+    /* ---------- Narrow screens ---------- */
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .roadmap-grid { grid-template-columns: 1fr; gap: 40px; }
+      .roadmap-intro { position: static; }
     }
-
-    .hero-repo {
-      margin-top: 22px;
-      font-size: 13px;
-      line-height: 19px;
-      color: var(--ink-page);
-      transition: color 150ms ease;
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .nav .btn { margin-left: auto; }
+      .hero { padding: 56px 0 40px; }
+      .lede { font-size: 17px; }
+      .stage > .gk { width: calc(100vw - 24px); }
+      .section { padding-top: 96px; }
+      .grid { grid-template-columns: 1fr; margin-top: 40px; }
+      .card { min-height: 0; }
+      .rm li { padding: 14px 16px; }
+      .status-card { padding: 56px 24px; border-radius: 20px; }
+      .foot nav { margin-left: 0; width: 100%; }
     }
-
-    .hero-repo:hover {
-      color: var(--ink-white);
+    @media (max-width: 420px) {
+      .tag .extra { display: none; }
+      .cta .btn { width: 100%; }
     }
-
-    .star-btn {
-      margin-top: 28px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 20px;
-      font-size: 13px;
-      line-height: 19px;
-      color: var(--ink-btn);
-      background-color: #1e1f22;
-      border: 1px solid var(--border-btn);
-      border-radius: 10px;
-      transition: background-color 150ms ease, transform 100ms ease;
-    }
-
-    .star-btn .star-icon {
-      display: inline-flex;
-      transition: transform 150ms ease;
-    }
-
-    .star-btn:hover {
-      background-color: #2c2e33;
-    }
-
-    .star-btn:hover .star-icon {
-      transform: translateY(-2px);
-    }
-
-    .star-btn:active {
-      transform: translateY(1px);
-    }
-
-    .star-btn:active .star-icon {
-      transform: translateY(0);
-    }
+    .js .card.reveal.in:hover { transform: translateY(-2px); }
+    @media (prefers-reduced-motion: reduce) { .js .card.reveal.in:hover { transform: none; } }
 
     /* ==================== GECKON WINDOW ====================
        Drawn from geckon's own code: theme.rs (geckon Dark), workspace.rs
@@ -489,787 +478,263 @@
       .gk-title { padding: 0 64px; }
     }
 
-    /* Caption below editor */
-    .editor-caption {
-      margin-top: 24px;
-      text-align: center;
-      font-size: 13px;
-      line-height: 19px;
-      color: var(--ink-secondary);
-    }
-
-    .editor-caption p {
-      margin: 0;
-    }
-
-    .kbd-trigger {
-      color: var(--ink-page);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      padding: 1px 5px;
-      border-radius: 4px;
-      background-color: #26272b;
-      border: 1px solid #383a3e;
-      cursor: pointer;
-    }
-
-    .kbd-trigger:hover {
-      border-color: var(--accent-blue);
-      color: var(--accent-blue);
-    }
-
-    .scroll-cue {
-      margin-top: 18px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      line-height: 19px;
-      color: var(--accent-blue);
-    }
-
-    .scroll-cue-arrow {
-      display: inline-flex;
-      transition: transform 180ms ease;
-    }
-
-    .scroll-cue:hover .scroll-cue-arrow {
-      transform: translateY(3px);
-    }
-
-    /* ==================== BODY SECTIONS ==================== */
-    .body-wrap {
-      background-color: var(--bg-body);
-    }
-
-    .section-rule {
-      height: 1px;
-      width: 100%;
-      background-color: var(--bg-rule);
-      transform-origin: left center;
-    }
-
-    /* Release status */
-    .release-section {
-      padding-top: 96px;
-      padding-bottom: 110px;
-    }
-
-    .release-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 150px;
-      padding-top: 48px;
-    }
-
-    .section-title {
-      margin: 0;
-      font-size: 44px;
-      line-height: 52px;
-      font-weight: 500;
-      letter-spacing: -1.6px;
-      color: var(--ink-page);
-    }
-
-    .release-status-value {
-      margin-top: 50px;
-      font-size: 14px;
-      line-height: 20px;
-      font-weight: 400;
-      color: var(--ink-page);
-    }
-
-    .release-notes {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      font-size: 13px;
-      line-height: 19px;
-      color: var(--ink-dim);
-      padding-top: 8px;
-    }
-
-    .release-notes p {
-      margin: 0;
-    }
-
-    .mit-line {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .mit-text {
-      color: var(--accent-mit);
-    }
-
-    .mit-heart {
-      color: var(--accent-heart);
-      display: inline-flex;
-    }
-
-    .changelog-link {
-      margin-top: 6px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 14px;
-      line-height: 20px;
-      color: var(--ink-page);
-      width: fit-content;
-    }
-
-    .changelog-arrow {
-      display: inline-block;
-      transition: transform 180ms ease;
-    }
-
-    .changelog-link:hover .changelog-arrow {
-      transform: translateX(4px);
-    }
-
-    /* Follow us */
-    .follow-section {
-      padding-top: 110px;
-      padding-bottom: 90px;
-    }
-
-    .follow-row {
-      display: flex;
-      align-items: center;
-      gap: 36px;
-    }
-
-    .follow-title {
-      margin: 0;
-      font-size: 36px;
-      line-height: 42px;
-      font-weight: 500;
-      letter-spacing: -1.3px;
-      color: var(--ink-page);
-    }
-
-    .follow-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      font-size: 14px;
-      line-height: 20px;
-      color: var(--ink-secondary);
-    }
-
-    .follow-links a {
-      transition: color 150ms ease;
-    }
-
-    .follow-links a:hover {
-      color: var(--ink-page);
-    }
-
-    /* Roadmap */
-    .roadmap-section {
-      padding-top: 90px;
-      padding-bottom: 80px;
-    }
-
-    .roadmap-table {
-      width: 100%;
-      margin-top: 44px;
-      border-collapse: collapse;
-    }
-
-    .roadmap-head-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 0;
-      font-size: 13px;
-      line-height: 19px;
-      color: var(--ink-dim);
-    }
-
-    .roadmap-row {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 44px;
-      padding: 14px 0;
-      font-size: 13px;
-      line-height: 19px;
-    }
-
-    .roadmap-row-rule {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background-color: var(--roadmap-rule);
-      transform-origin: left center;
-    }
-
-    .roadmap-feature {
-      color: var(--ink-page);
-    }
-
-    .status-pill {
-      background-color: var(--pill-bg);
-      color: var(--ink-dim);
-      padding: 4px 10px;
-      border-radius: 4px;
-      font-size: 13px;
-      line-height: 19px;
-      white-space: nowrap;
-    }
-
-    /* Footer */
-    .footer-section {
-      padding-top: 24px;
-      padding-bottom: 42px;
-    }
-
-    .footer-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      line-height: 19px;
-      color: var(--ink-footer);
-    }
-
-    .footer-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .footer-links a:hover {
-      color: var(--ink-page);
-    }
-
-    .footer-brand {
-      position: relative;
-      margin-top: 64px;
-      height: 480px;
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-      user-select: none;
-    }
-
-    .footer-paw-wrap {
-      position: absolute;
-      right: 60px;
-      top: 0;
-      height: 480px;
-      width: 480px;
-      pointer-events: none;
-    }
-
-    .footer-paw-svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .footer-wordmark {
-      position: relative;
-      z-index: 2;
-      margin: 0;
-      padding-left: 36px;
-      font-size: 285px;
-      line-height: 257px;
-      font-weight: 700;
-      letter-spacing: -14px;
-      color: var(--wordmark);
-      white-space: nowrap;
-    }
-
-    /* ==================== MOTION ==================== */
-    .anim-ready .hero-title {
-      transform: translateY(105%);
-      transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1) 100ms;
-    }
-    .anim-ready.is-loaded .hero-title {
-      transform: translateY(0);
-    }
-
-    .anim-ready .hero-repo,
-    .anim-ready .star-btn {
-      opacity: 0;
-      transition: opacity 250ms ease 220ms, background-color 150ms ease, transform 100ms ease;
-    }
-    .anim-ready.is-loaded .hero-repo,
-    .anim-ready.is-loaded .star-btn {
-      opacity: 1;
-    }
-
-    .anim-ready .editor-shell {
-      opacity: 0;
-      transform: translateY(16px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-      transition: opacity 450ms cubic-bezier(0.22, 1, 0.36, 1) 300ms,
-                  transform 450ms cubic-bezier(0.22, 1, 0.36, 1) 300ms,
-                  box-shadow 450ms ease 300ms;
-    }
-    .anim-ready.is-loaded .editor-shell {
-      opacity: 1;
-      transform: translateY(0);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    }
-
-
-
-    /* Scroll reveals */
-    .anim-ready .release-rule {
-      transform: scaleX(0);
-      transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .anim-ready .release-section.in-view .release-rule {
-      transform: scaleX(1);
-    }
-
-    .anim-ready .release-status-value {
-      opacity: 0;
-      transition: opacity 300ms ease 200ms;
-    }
-    .anim-ready .release-section.in-view .release-status-value {
-      opacity: 1;
-    }
-
-    .anim-ready .roadmap-row-rule {
-      transform: scaleX(0);
-      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .anim-ready .roadmap-section.in-view .roadmap-row-rule {
-      transform: scaleX(1);
-    }
-
-    /* Footer paw lobes grow out from palm */
-    .paw-lobe {
-      transform-origin: 120px 145px;
-      transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .anim-ready .footer-brand:not(.in-view) .paw-lobe {
-      transform: scale(0.35);
-    }
-    .anim-ready .footer-brand.in-view .paw-lobe-1 { transition-delay: 0ms; transform: scale(1); }
-    .anim-ready .footer-brand.in-view .paw-lobe-2 { transition-delay: 60ms; transform: scale(1); }
-    .anim-ready .footer-brand.in-view .paw-lobe-3 { transition-delay: 120ms; transform: scale(1); }
-    .anim-ready .footer-brand.in-view .paw-lobe-4 { transition-delay: 180ms; transform: scale(1); }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        transition-delay: 0ms !important;
-      }
-      .file-name { transition: color 120ms ease !important; }
-      .anim-ready .hero-title,
-      .anim-ready .hero-repo,
-      .anim-ready .star-btn,
-      .anim-ready .editor-shell,
-      .anim-ready .release-rule,
-      .anim-ready .release-status-value,
-      .anim-ready .roadmap-row-rule,
-      .anim-ready .paw-lobe {
-        opacity: 1 !important;
-        transform: none !important;
-      }
-    }
-
-    /* ==================== RESPONSIVE ==================== */
-    @media (max-width: 1180px) {
-      .measure {
-        max-width: calc(100% - 72px);
-      }
-      .hero-title {
-        font-size: 58px;
-        line-height: 66px;
-        letter-spacing: -2.4px;
-      }
-      .release-grid {
-        gap: 64px;
-      }
-      .footer-wordmark {
-        font-size: 25vw;
-        line-height: 0.9;
-        letter-spacing: -0.05em;
-      }
-    }
-
-    @media (max-width: 960px) {
-      .hero-title {
-        font-size: 46px;
-        line-height: 54px;
-        letter-spacing: -1.8px;
-      }
-      .section-title {
-        font-size: 34px;
-        line-height: 42px;
-      }
-      .follow-title {
-        font-size: 28px;
-        line-height: 34px;
-      }
-      .footer-brand {
-        height: 360px;
-      }
-      .footer-paw-wrap {
-        height: 360px;
-        width: 360px;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .measure {
-        max-width: calc(100% - 32px);
-      }
-      .topbar {
-        flex-wrap: wrap;
-        row-gap: 4px;
-      }
-      .topbar-left {
-        order: 1;
-        min-width: auto;
-      }
-      .topbar-right {
-        order: 2;
-        min-width: auto;
-      }
-      .topbar-center {
-        order: 3;
-        width: 100%;
-        justify-content: center;
-        height: 32px;
-      }
-      .hero-title {
-        font-size: 36px;
-        line-height: 42px;
-        letter-spacing: -1.3px;
-        white-space: normal;
-      }
-      .release-grid {
-        grid-template-columns: 1fr;
-        gap: 36px;
-      }
-      .follow-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 20px;
-      }
-      .follow-links {
-        flex-wrap: wrap;
-        gap: 20px;
-      }
-      .footer-meta {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-      }
-      .footer-brand {
-        height: 260px;
-      }
-      .footer-paw-wrap {
-        height: 260px;
-        width: 260px;
-        right: 0;
-      }
-      .footer-wordmark {
-        padding-left: 8px;
-      }
-    }
+    /* The window sits in the stage, centred. */
+    .stage > .gk { width: min(1240px, calc(100vw - 48px)); margin: 0 auto; }
+    @media (max-width: 760px) { .stage > .gk { width: calc(100vw - 24px); margin: 0 auto; } }
   </style>
 </head>
 <body>
-
-  <!-- ==================== HERO ==================== -->
-  <div class="hero-wrap">
-    <header class="measure topbar">
-      <div class="topbar-left">
-        <a href="#" class="topbar-logo" aria-label="geckon home">
-          <img src="images/logo-96.png" width="28" height="28" alt="" style="display:block">
-        </a>
-      </div>
-      <a href="https://github.com/bervinov/geckon-ide" target="_blank" rel="noopener noreferrer" class="topbar-center">github.com/bervinov/geckon-ide</a>
-      <nav class="topbar-right" aria-label="Primary">
-        <a href="#editor-window" class="topbar-link" data-open-file="README.md">Docs</a>
-        <a href="#editor-window" class="topbar-link" data-open-file="ROADMAP.md">Roadmap</a>
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a href="#" class="brand" aria-label="geckon, to the top"><img src="images/logo-96.png" width="26" height="26" alt="">geckon</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#editor-window" data-open-file="README.md">Docs</a>
       </nav>
-    </header>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/bervinov/geckon-ide" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.8 18.3 5.1 18.3 5.1c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg><span>GitHub</span></a>
+    </div>
+  </header>
 
-    <section class="measure hero-head">
-      <div class="hero-title-mask">
-        <h1 class="hero-title">Your gecko of a code editor</h1>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <a class="tag rise" href="#status"><span class="dot"></span><span>Not released yet</span><span class="sep extra">·</span><span class="extra">open source, MIT</span></a>
+        <h1 class="rise d1">Your <em>gecko</em> of a code&nbsp;editor</h1>
+        <p class="lede rise d2">A native code editor for macOS with an AI assistant built in. Written in Rust on GPUI and drawn by the GPU.</p>
+        <div class="cta rise d3">
+          <a class="btn btn-lime" href="https://github.com/bervinov/geckon-ide" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.5 9.4l6.6-1L12 2.5z"/></svg><span>Star on GitHub</span></a>
+          <a class="btn btn-ghost" href="#editor-window" data-open-file="src/auth.rs">Try the window below</a>
+        </div>
       </div>
-      <a href="https://github.com/bervinov/geckon-ide" target="_blank" rel="noopener noreferrer" class="hero-repo">github.com/bervinov/geckon-ide</a>
-      <a href="https://github.com/bervinov/geckon-ide" target="_blank" rel="noopener noreferrer" class="star-btn">
-        <span>Star on GitHub</span>
-        <span class="star-icon" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="#ffffff" stroke="none">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-          </svg>
-        </span>
-      </a>
     </section>
 
-    <!-- ==================== EDITOR WINDOW ==================== -->
-    <div class="measure">
-      <div class="gk editor-shell" id="editor-window" role="application" aria-label="geckon's window, drawn in the browser">
-        <div class="gk-title"><span class="gk-lights" aria-hidden="true"><i></i><i></i><i></i></span><span id="gk-wtitle">README.md — tour — geckon</span></div>
-        <div class="gk-body">
-          <aside class="gk-side" id="gk-side" aria-label="Side bar">
-            <div class="gk-pane" data-pane="files">
-              <div class="gk-head"><span>tour</span></div>
-              <div class="gk-rows" id="gk-rows"></div>
-            </div>
-            <div class="gk-pane" data-pane="tests" hidden>
-              <div class="gk-head"><span id="gk-th">Not run yet</span><button class="gk-link" id="gk-run" type="button">Run</button></div>
-              <div class="gk-list" id="gk-tests"></div>
-            </div>
-            <div class="gk-pane" data-pane="problems" hidden>
-              <div class="gk-head"><span id="gk-ph">No problems</span><button class="gk-link" id="gk-errors-only" type="button">Errors only</button></div>
-              <div class="gk-list" id="gk-probs"></div>
-            </div>
-          </aside>
-          <div class="gk-centre">
-            <div class="gk-tabs" id="gk-tabs"></div>
-            <div class="gk-ed">
-              <div class="gk-scroll" id="gk-scroll">
-                <div class="gk-inner">
-                  <div class="gk-gutter" id="gk-gutter"></div>
-                  <div class="gk-code">
-                    <pre class="gk-hl" id="gk-hl"></pre>
-                    <textarea class="gk-src" id="gk-src" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Editor"></textarea>
-                  </div>
+    <section class="stage rise d4" aria-label="geckon's window">
+    <div class="gk editor-shell" id="editor-window" role="application" aria-label="geckon's window, drawn in the browser">
+      <div class="gk-title"><span class="gk-lights" aria-hidden="true"><i></i><i></i><i></i></span><span id="gk-wtitle">README.md — tour — geckon</span></div>
+      <div class="gk-body">
+        <aside class="gk-side" id="gk-side" aria-label="Side bar">
+          <div class="gk-pane" data-pane="files">
+            <div class="gk-head"><span>tour</span></div>
+            <div class="gk-rows" id="gk-rows"></div>
+          </div>
+          <div class="gk-pane" data-pane="tests" hidden>
+            <div class="gk-head"><span id="gk-th">Not run yet</span><button class="gk-link" id="gk-run" type="button">Run</button></div>
+            <div class="gk-list" id="gk-tests"></div>
+          </div>
+          <div class="gk-pane" data-pane="problems" hidden>
+            <div class="gk-head"><span id="gk-ph">No problems</span><button class="gk-link" id="gk-errors-only" type="button">Errors only</button></div>
+            <div class="gk-list" id="gk-probs"></div>
+          </div>
+        </aside>
+        <div class="gk-centre">
+          <div class="gk-tabs" id="gk-tabs"></div>
+          <div class="gk-ed">
+            <div class="gk-scroll" id="gk-scroll">
+              <div class="gk-inner">
+                <div class="gk-gutter" id="gk-gutter"></div>
+                <div class="gk-code">
+                  <pre class="gk-hl" id="gk-hl"></pre>
+                  <textarea class="gk-src" id="gk-src" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Editor"></textarea>
                 </div>
               </div>
-              <div class="gk-start" id="gk-start" hidden>
-                <h3>No file is open</h3>
-                <p>Pick a file in the list, or:</p>
-                <div class="gk-tip"><span>Go to File</span><b>⌘P</b></div>
-                <div class="gk-tip"><span>Find in Files</span><b>⇧⌘F</b></div>
-                <div class="gk-tip"><span>Toggle AI Panel</span><b>⌘L</b></div>
-                <div class="gk-tip"><span>Show Source Control</span><b>⌃⇧G</b></div>
-                <div class="gk-tip"><span>Toggle Terminal</span><b>⌃`</b></div>
-                <div class="gk-tip"><span>Open Settings</span><b>⌘,</b></div>
-                <div class="gk-tip"><span>Every command, by name</span><b>⇧⌘P</b></div>
-              </div>
             </div>
-            <div class="gk-term" id="gk-term" hidden></div>
+            <div class="gk-start" id="gk-start" hidden>
+              <h3>No file is open</h3>
+              <p>Pick a file in the list, or:</p>
+              <div class="gk-tip"><span>Go to File</span><b>⌘P</b></div>
+              <div class="gk-tip"><span>Find in Files</span><b>⇧⌘F</b></div>
+              <div class="gk-tip"><span>Toggle AI Panel</span><b>⌘L</b></div>
+              <div class="gk-tip"><span>Show Source Control</span><b>⌃⇧G</b></div>
+              <div class="gk-tip"><span>Toggle Terminal</span><b>⌃`</b></div>
+              <div class="gk-tip"><span>Open Settings</span><b>⌘,</b></div>
+              <div class="gk-tip"><span>Every command, by name</span><b>⇧⌘P</b></div>
+            </div>
           </div>
-          <aside class="gk-ai" id="gk-ai" aria-label="AI panel">
-            <div class="gk-head"><span>AI  ·  claude-opus-5-5</span><span class="gk-links"><button class="gk-dl" id="gk-key" type="button">API key</button><button class="gk-dl" id="gk-newchat" type="button">New chat</button></span></div>
-            <div class="gk-msgs" id="gk-msgs"></div>
-            <div class="gk-foot">
-              <div class="gk-working" id="gk-working" hidden><span id="gk-working-text">Working…</span><button class="gk-dl" id="gk-stop" type="button">Stop</button></div>
-              <textarea class="gk-ask" id="gk-ask" placeholder="Ask about this file, or ask for a change…" aria-label="Message the assistant"></textarea>
-            </div>
-          </aside>
+          <div class="gk-term" id="gk-term" hidden></div>
         </div>
-        <footer class="gk-status">
-          <div class="gk-grp">
-            <button class="gk-sw" id="gk-sw-files" type="button">Files</button>
-            <span class="gk-branch" id="gk-branch">⎇ main</span>
-            <span class="gk-path" id="gk-path"></span>
+        <aside class="gk-ai" id="gk-ai" aria-label="AI panel">
+          <div class="gk-head"><span>AI  ·  claude-opus-5-5</span><span class="gk-links"><button class="gk-dl" id="gk-key" type="button">API key</button><button class="gk-dl" id="gk-newchat" type="button">New chat</button></span></div>
+          <div class="gk-msgs" id="gk-msgs"></div>
+          <div class="gk-foot">
+            <div class="gk-working" id="gk-working" hidden><span id="gk-working-text">Working…</span><button class="gk-dl" id="gk-stop" type="button">Stop</button></div>
+            <textarea class="gk-ask" id="gk-ask" placeholder="Ask about this file, or ask for a change…" aria-label="Message the assistant"></textarea>
           </div>
-          <div class="gk-grp">
-            <span class="gk-narrow-hide" id="gk-pos"></span>
-            <button class="gk-sw gk-narrow-hide" id="gk-sw-problems" type="button">Problems</button>
-            <button class="gk-sw" id="gk-sw-tests" type="button">Tests</button>
-            <button class="gk-sw gk-narrow-hide" id="gk-sw-debug" type="button">Debug</button>
-            <button class="gk-sw" id="gk-sw-term" type="button">Terminal</button>
-            <button class="gk-sw" id="gk-sw-ai" type="button">AI</button>
-          </div>
-        </footer>
-        <div class="gk-toast" id="gk-toast" role="status"></div>
+        </aside>
       </div>
-
-      <!-- Caption & Scroll Cue -->
-      <div class="editor-caption">
-        <p>This is geckon’s window, drawn in your browser. Every file opens, and the editor is real.</p>
-        <p>Then press <button type="button" class="kbd-trigger" id="caption-kbd">Shift ⌘ P</button>.</p>
-        <a href="#release-status" class="scroll-cue">
-          <span class="scroll-cue-arrow" aria-hidden="true">
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="12" y1="4" x2="12" y2="20"/>
-              <polyline points="6 14 12 20 18 14"/>
-            </svg>
-          </span>
-          <span>Start scrolling</span>
-        </a>
-      </div>
+      <footer class="gk-status">
+        <div class="gk-grp">
+          <button class="gk-sw" id="gk-sw-files" type="button">Files</button>
+          <span class="gk-branch" id="gk-branch">⎇ main</span>
+          <span class="gk-path" id="gk-path"></span>
+        </div>
+        <div class="gk-grp">
+          <span class="gk-narrow-hide" id="gk-pos"></span>
+          <button class="gk-sw gk-narrow-hide" id="gk-sw-problems" type="button">Problems</button>
+          <button class="gk-sw" id="gk-sw-tests" type="button">Tests</button>
+          <button class="gk-sw gk-narrow-hide" id="gk-sw-debug" type="button">Debug</button>
+          <button class="gk-sw" id="gk-sw-term" type="button">Terminal</button>
+          <button class="gk-sw" id="gk-sw-ai" type="button">AI</button>
+        </div>
+      </footer>
+      <div class="gk-toast" id="gk-toast" role="status"></div>
     </div>
-  </div>
+      <div class="hints">
+        <span>This is geckon’s window, drawn in your browser.</span>
+        <span><button type="button" id="hint-palette" aria-label="Open the command palette"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>P</kbd></button> commands</span>
+        <span><kbd>⌘</kbd><kbd>P</kbd> go to a file</span>
+        <span>Ask the assistant to fix the bug</span>
+      </div>
+    </section>
 
-  <!-- ==================== BODY ==================== -->
-  <div class="body-wrap">
-
-    <!-- Release status -->
-    <section class="measure release-section" id="release-status">
-      <div class="section-rule release-rule"></div>
-      <div class="release-grid">
-        <div>
-          <h2 class="section-title">Release status</h2>
-          <div class="release-status-value">Not released</div>
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">// what’s inside</p>
+          <h2>The assistant, the debugger and git, in one native window</h2>
+          <p class="sub">No extensions to install. Every card opens its file in the window above.</p>
         </div>
-        <div class="release-notes">
-          <p>geckon is not released yet. The repository is public so you can follow the work, build it from source and open issues.</p>
-          <p>A download comes once there is a signed build. Until then, watch the repository on GitHub.</p>
-          <p class="mit-line">
-            <span class="mit-text">MIT License</span>
-            <span class="mit-heart" aria-hidden="true">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none">
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-              </svg>
-            </span>
-          </p>
-          <a href="#editor-window" class="changelog-link" data-open-file="ROADMAP.md">
-            <span>Read the roadmap</span>
-            <span class="changelog-arrow" aria-hidden="true">→</span>
-          </a>
+        <div class="grid">
+        <a class="card reveal" href="#editor-window" data-open-file="docs/assistant.md">
+          <div class="card-top"><span class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg></span><span class="keys"><kbd>⌘L</kbd></span></div>
+          <h3>The assistant</h3>
+          <p>A chat beside the code that reads, edits and creates files, runs commands, the debugger and the tests. It uses your own API key for Claude, kept in the Keychain.</p>
+          <span class="open">Open <b>docs/assistant.md</b> →</span>
+        </a>
+        <a class="card reveal" href="#editor-window" data-open-file="docs/assistant.md">
+          <div class="card-top"><span class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span class="keys"><kbd>⇧⌘R</kbd></span></div>
+          <h3>You stay in charge</h3>
+          <p>Commands wait for Allow or Deny. Review its changes one by one, keep or undo each, and go back to before any message.</p>
+          <span class="open">Open <b>docs/assistant.md</b> →</span>
+        </a>
+        <a class="card reveal" href="#editor-window" data-open-file="docs/editor.md">
+          <div class="card-top"><span class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 12h16M4 18h7"/><path d="M17 4v4M14 18h6"/></svg></span><span class="keys"><kbd>⌘K</kbd></span></div>
+          <h3>The editor</h3>
+          <p>Multiple cursors, folding, sticky scroll, two panes, snippets and 32 themes. Inline edit of a selection from a sentence.</p>
+          <span class="open">Open <b>docs/editor.md</b> →</span>
+        </a>
+        <a class="card reveal" href="#editor-window" data-open-file="docs/editor.md">
+          <div class="card-top"><span class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class="keys"><kbd>⇧⌘M</kbd></span></div>
+          <h3>Languages</h3>
+          <p>Tree-sitter colours for 14 languages. Language servers for Rust, Go, C/C++, Python and TypeScript, with a problems list.</p>
+          <span class="open">Open <b>docs/editor.md</b> →</span>
+        </a>
+        <a class="card reveal" href="#editor-window" data-open-file="docs/editor.md">
+          <div class="card-top"><span class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M9 7a3 3 0 0 1 6 0M3 13h4M17 13h4M4 8l3 2M20 8l-3 2M4 19l3-2M20 19l-3-2"/></svg></span><span class="keys"><kbd>F5</kbd><kbd>⇧⌘T</kbd></span></div>
+          <h3>Debugger and tests</h3>
+          <p>LLDB through DAP with conditional breakpoints. The tests of Cargo, Go, pytest, Jest and node --test, failures linked to their line.</p>
+          <span class="open">Open <b>docs/editor.md</b> →</span>
+        </a>
+        <a class="card reveal" href="#editor-window" data-open-file="docs/git.md">
+          <div class="card-top"><span class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-4 4-10 7"/></svg></span><span class="keys"><kbd>⌃⇧G</kbd></span></div>
+          <h3>Git, built in</h3>
+          <p>Commit single changes, side-by-side diff, blame, a graph of every branch, conflicts change by change and interactive rebase.</p>
+          <span class="open">Open <b>docs/git.md</b> →</span>
+        </a>
         </div>
       </div>
     </section>
 
-    <!-- Follow us -->
-    <section class="measure follow-section">
-      <div class="section-rule"></div>
-      <div style="padding-top: 64px;" class="follow-row">
-        <h2 class="follow-title">Follow us</h2>
-        <div class="follow-links">
-          <a href="https://github.com/bervinov/geckon-ide" target="_blank" rel="noopener noreferrer">Github</a>
-          <a href="#editor-window" data-open-file="ROADMAP.md">Roadmap</a>
-          <a href="https://github.com/bervinov/geckon-ide/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+    <section class="section" id="roadmap">
+      <div class="wrap roadmap-grid">
+        <div class="roadmap-intro reveal">
+          <p class="eyebrow">// roadmap</p>
+          <h2>What is done, and what comes next</h2>
+          <p>Some things are left out on purpose. Vim mode is the first to reconsider.</p>
+          <a class="link-arrow" href="https://github.com/bervinov/geckon-ide/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">The full plan on GitHub <span aria-hidden="true">→</span></a>
         </div>
+        <ul class="rm reveal">
+          <li><span class="what">Editor, languages, terminal, settings</span><span class="pill done">Done</span></li>
+          <li><span class="what">The assistant: tools, review, checkpoints, inline edit</span><span class="pill done">Done</span></li>
+          <li><span class="what">The assistant with the debugger, the tests and measurements</span><span class="pill done">Done</span></li>
+          <li><span class="what">Git, the branch graph, interactive rebase</span><span class="pill done">Done</span></li>
+          <li><span class="what">Themes and snippets</span><span class="pill done">Done</span></li>
+          <li><span class="what">A trial of the assistant with a real model</span><span class="pill next">Next</span></li>
+          <li><span class="what">Signing and notarisation, then updates and a download</span><span class="pill next">Next</span></li>
+          <li class="off"><span class="what">Vim mode</span><span class="pill later">Maybe later</span></li>
+          <li class="off"><span class="what">Extensions, collaboration, remote development</span><span class="pill no">Not planned</span></li>
+        </ul>
       </div>
     </section>
 
-    <!-- Roadmap -->
-    <section class="measure roadmap-section" id="roadmap">
-      <div class="section-rule"></div>
-      <div style="padding-top: 48px;">
-        <h2 class="section-title">Roadmap</h2>
-        <div class="roadmap-table" role="table" aria-label="geckon Roadmap">
-          <div class="roadmap-head-row" role="row">
-            <span role="columnheader">Feature</span>
-            <span role="columnheader">Status</span>
-          </div>
-
-          <div class="roadmap-row" role="row">
-            <div class="roadmap-row-rule" style="transition-delay: 0ms;"></div>
-            <span class="roadmap-feature" role="cell">Editor, AI assistant, terminal, git, debugger, tests</span>
-            <span class="status-pill" role="cell">Done</span>
-          </div>
-
-          <div class="roadmap-row" role="row">
-            <div class="roadmap-row-rule" style="transition-delay: 40ms;"></div>
-            <span class="roadmap-feature" role="cell">Themes, snippets, branch graph, interactive rebase</span>
-            <span class="status-pill" role="cell">Done</span>
-          </div>
-
-          <div class="roadmap-row" role="row">
-            <div class="roadmap-row-rule" style="transition-delay: 80ms;"></div>
-            <span class="roadmap-feature" role="cell">A trial of the assistant with a real model</span>
-            <span class="status-pill" role="cell">Planned</span>
-          </div>
-
-          <div class="roadmap-row" role="row">
-            <div class="roadmap-row-rule" style="transition-delay: 120ms;"></div>
-            <span class="roadmap-feature" role="cell">Signing and notarisation</span>
-            <span class="status-pill" role="cell">Planned</span>
-          </div>
-
-          <div class="roadmap-row" role="row">
-            <div class="roadmap-row-rule" style="transition-delay: 160ms;"></div>
-            <span class="roadmap-feature" role="cell">Updates and a download</span>
-            <span class="status-pill" role="cell">Planned</span>
-          </div>
-
-          <div class="roadmap-row" role="row">
-            <div class="roadmap-row-rule" style="transition-delay: 200ms;"></div>
-            <span class="roadmap-feature" role="cell">Vim mode</span>
-            <span class="status-pill" role="cell">Maybe later</span>
-          </div>
-
-          <div class="roadmap-row" role="row">
-            <div class="roadmap-row-rule" style="transition-delay: 240ms;"></div>
-            <span class="roadmap-feature" role="cell">Extensions, collaboration, remote development</span>
-            <span class="status-pill" role="cell">Not planned</span>
+    <section class="section" id="status">
+      <div class="wrap">
+        <div class="status-card reveal">
+          <img src="images/logo-96.png" width="56" height="56" alt="">
+          <h2>Not released yet</h2>
+          <p>There is no download and no signed build yet. The repository is public: follow the work, build geckon from source and open issues.</p>
+          <div class="cta">
+            <a class="btn btn-lime" href="https://github.com/bervinov/geckon-ide" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.8 18.3 5.1 18.3 5.1c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg><span>Watch on GitHub</span></a>
+            <a class="btn btn-ghost" href="https://github.com/bervinov/geckon-ide/issues" target="_blank" rel="noopener noreferrer">Open an issue</a>
           </div>
         </div>
       </div>
     </section>
+  </main>
 
-    <!-- Footer -->
-    <footer class="measure footer-section">
-      <div class="section-rule"></div>
-      <div class="footer-meta" style="padding-top: 24px;">
-        <span>© 2026 Vadim Bervinov</span>
-        <div class="footer-links">
-          <a href="https://ide.geckon.io/">ide.geckon.io</a>
-          <a href="https://github.com/bervinov/geckon-ide" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://github.com/bervinov/geckon-ide/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
-        </div>
-      </div>
-
-      <div class="footer-brand" id="footer-brand">
-        <div class="footer-paw-wrap" aria-hidden="true">
-          <div class="footer-paw-svg" style="background:#62666e;-webkit-mask:url(images/logo.png) center/contain no-repeat;mask:url(images/logo.png) center/contain no-repeat"></div>
-        </div>
-        <div class="footer-wordmark">geckon</div>
-      </div>
-    </footer>
-  </div>
+  <footer class="foot">
+    <div class="wrap">
+      <a href="#" class="brand"><img src="images/logo-96.png" width="20" height="20" alt="">geckon</a>
+      <span class="copy">© 2026 Vadim Bervinov</span>
+      <nav aria-label="Footer">
+        <a href="https://github.com/bervinov/geckon-ide" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/bervinov/geckon-ide/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="https://github.com/bervinov/geckon-ide/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+      </nav>
+    </div>
+  </footer>
 
   <script src="docs.js"></script>
   <script src="app.js"></script>
   <script>
     (function () {
       'use strict';
+      var root = document.documentElement;
+      root.classList.add('js');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('loaded'); }); });
 
-      // Enable motion classes safely
-      document.documentElement.classList.add('anim-ready');
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          document.documentElement.classList.add('is-loaded');
-        });
-      });
+      // The bar gets a background once the page scrolls.
+      var nav = document.getElementById('nav');
+      function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 8); }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
 
-      // Links on the page that open a file in the window, and the palette.
+      // Links that open a file in the window, and the palette.
       document.querySelectorAll('[data-open-file]').forEach(function (link) {
         link.addEventListener('click', function () {
           if (window.geckon) window.geckon.open(link.getAttribute('data-open-file'));
         });
       });
-      var captionKbd = document.getElementById('caption-kbd');
-      if (captionKbd) captionKbd.addEventListener('click', function () { if (window.geckon) window.geckon.palette(); });
+      var hint = document.getElementById('hint-palette');
+      if (hint) hint.addEventListener('click', function () { if (window.geckon) window.geckon.palette(); });
 
-      // ==================== SCROLL REVEALS ====================
-      if ('IntersectionObserver' in window) {
-        var observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('in-view');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.15 });
+      // A soft light follows the pointer over a card.
+      document.querySelectorAll('.card').forEach(function (card) {
+        card.addEventListener('pointermove', function (e) {
+          var r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
 
-        var targets = [
-          document.getElementById('release-status'),
-          document.getElementById('roadmap'),
-          document.getElementById('footer-brand')
-        ];
-        targets.forEach(function (el) {
-          if (el) observer.observe(el);
-        });
-      } else {
-        document.querySelectorAll('#release-status, #roadmap, #footer-brand').forEach(function (el) {
-          el.classList.add('in-view');
-        });
+      // Sections come in as they scroll into view.
+      var items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('in'); });
+        return;
       }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var el = entry.target;
+          var siblings = el.parentElement ? Array.prototype.filter.call(el.parentElement.children, function (c) { return c.classList.contains('reveal'); }) : [];
+          var i = Math.max(0, siblings.indexOf(el));
+          el.style.transitionDelay = (el.classList.contains('card') ? (i % 3) * 70 : 0) + 'ms';
+          el.classList.add('in');
+          io.unobserve(el);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      items.forEach(function (el) { io.observe(el); });
     })();
   </script>
 </body>
