@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>geckon — a native code editor for macOS with an AI assistant</title>
   <meta name="description" content="geckon is a native, open-source code editor for macOS with an AI assistant built in. Not released yet: the code is on GitHub.">
-  <meta name="theme-color" content="#cbf703">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://ide.geckon.io/">
   <link rel="icon" type="image/png" sizes="96x96" href="images/logo-96.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -19,485 +19,145 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The geckon logo, with the words: a native code editor for macOS with an AI assistant built in">
   <meta name="twitter:card" content="summary_large_image">
-
   <style>
-    /* VOICE occasion, a product's home page, said plainly
-       IDEA a Mac desktop: the logo's lime is the wallpaper, geckon's window sits on it
-       PICTURE the working geckon window itself, as on a real desktop
-       COLOUR lime #cbf703 wallpaper bands, white ground, ink #101100; the window's own dark
-       TYPE the Mac's own (SF) heavy for the name, regular for text
-       LAYOUT laptop: menu bar, name left and what it is right, window across; phone: name, text, window */
-    :root {
-      --lime: #cbf703;
-      --ink: #101100;
-      --ink2: #3d4214;
-      --paper: #ffffff;
-      --grey: #5d6066;
-      --rule: #e4e5e7;
-      --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-      --mono: "SF Mono", Menlo, ui-monospace, monospace;
-    }
+    /* VOICE a plain page by the person who makes the editor; short true sentences
+       IDEA a white sheet of plain text, nothing else
+       COLOUR white, ink #1a1a1a, grey #5c5c5c and #8a8a8a, hairlines #ececec; no accent but the logo
+       TYPE the Mac's system font throughout, SF Mono for keys and commands
+       LAYOUT one narrow column of text */
+    :root { --ink: #1a1a1a; --grey: #5c5c5c; --dim: #8a8a8a; --line: #ececec; --soft: #f6f6f6;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", sans-serif;
+      --mono: "SF Mono", Menlo, ui-monospace, monospace; }
     *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-    html { background: var(--paper); }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 var(--sys); -webkit-font-smoothing: antialiased; overflow-x: clip; }
-    a { color: inherit; }
-    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-    .pad { padding-left: max(4vw, 16px); padding-right: max(4vw, 16px); }
-    .in { max-width: 1240px; margin: 0 auto; }
+    html { background: #fff; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 400 18px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    .col a { color: inherit; text-decoration: underline; text-decoration-color: #cfcfcf; text-underline-offset: 3px; }
+    .col a:hover { text-decoration-color: var(--ink); }
+    .col { max-width: 680px; margin: 0 auto; padding: 0 28px; }
 
-    /* The desktop */
-    .desk { background: linear-gradient(to bottom, var(--lime) 0, var(--lime) calc(100% - 180px), var(--paper) calc(100% - 180px)); }
-    .menubar { height: 30px; display: flex; align-items: center; gap: 22px; padding: 0 max(4vw, 16px); background: rgba(255, 255, 255, .38); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); font-size: 13.5px; position: sticky; top: 0; z-index: 40; }
-    .menubar a { text-decoration: none; }
-    .menubar .paw { width: 16px; height: 16px; background: var(--ink); -webkit-mask: url(images/logo-96.png) center / contain no-repeat; mask: url(images/logo-96.png) center / contain no-repeat; }
-    .menubar .app { font-weight: 700; margin-left: -12px; }
-    .menubar .right { margin-left: auto; color: var(--ink2); }
-    .menubar a:hover { text-decoration: underline; }
+    header { display: flex; align-items: center; gap: 12px; padding-top: 64px; }
+    .col .logo { display: inline-flex; align-items: center; gap: 12px; font-weight: 600; text-decoration: none; }
+    .logo img { width: 28px; height: 28px; border-radius: 7px; background: var(--ink); padding: 4px; display: block; }
+    header nav { margin-left: auto; display: flex; gap: 22px; font-size: 15px; color: var(--grey); }
+    .col header nav a { text-decoration: none; }
+    header nav a:hover { color: var(--ink); }
 
-    .title { display: grid; grid-template-columns: auto minmax(0, 470px); justify-content: space-between; align-items: end; gap: 24px 48px; padding-top: clamp(40px, 7vw, 96px); padding-bottom: 40px; }
-    h1 { margin: 0; font-size: clamp(76px, 13vw, 168px); line-height: .84; font-weight: 800; letter-spacing: -.055em; }
-    .what p { margin: 0; font-size: 19px; line-height: 1.45; }
-    .what .acts { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 21px; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-    .btn.dark { background: var(--ink); color: var(--lime); }
-    .btn.dark:hover { background: #2a2d10; }
-    .btn.line { border: 1.5px solid var(--ink); }
-    .btn.line:hover { background: rgba(0, 0, 0, .06); }
+    h1 { margin: 72px 0 0; font-size: 40px; line-height: 1.15; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
+    .lede { margin: 20px 0 0; color: var(--grey); }
 
-    .screen { padding-bottom: 0; }
-    .screen > .gk { width: 100%; margin: 0; box-shadow: 0 0 0 1px rgba(0, 0, 0, .45), 0 24px 60px rgba(30, 34, 0, .35); }
-    .note { margin: 14px 0 0; font-size: 14px; color: var(--grey); }
-    .note button { font-family: var(--mono); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; color: var(--ink); }
+    .col kbd { font: 13px var(--mono); padding: 1px 6px; border: 1px solid #dcdcdc; border-bottom-width: 2px; border-radius: 5px; color: var(--ink); background: #fff; white-space: nowrap; }
 
-    /* Sections */
-    section { padding-top: 112px; }
-    h2 { margin: 0; font-size: clamp(32px, 4vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -.03em; max-width: 16em; }
-    .lead { margin: 16px 0 0; color: var(--grey); max-width: 36em; }
+    .col section { margin-top: 88px; }
+    .col h2 { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600; }
+    section p { margin: 8px 0 0; color: var(--grey); }
+    section p + p { margin-top: 12px; }
+    .keys { margin: 16px 0 0; padding: 0; list-style: none; font-size: 16px; }
+    .keys li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line); }
+    .keys li:last-child { border-bottom: 1px solid var(--line); }
+    .facts { margin: 28px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 15px; color: var(--dim); }
+    .open { display: inline-block; margin-top: 14px; font-size: 15px; color: var(--grey); }
 
-    .keys { margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; border-top: 2px solid var(--ink); }
-    .row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
-    .caps { display: flex; gap: 4px; align-items: flex-start; }
-    kbd { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 7px; border-radius: 6px; background: #f4f5f6; border: 1px solid #d5d7da; border-bottom-width: 3px; font: 600 13px/1 var(--sys); color: var(--ink); }
-    .row h3 { margin: 2px 0 0; font-size: 17px; font-weight: 700; }
-    .row p { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: var(--grey); }
-    .row a { font: 13px var(--mono); color: var(--ink); text-underline-offset: 3px; }
+    .plan { margin: 14px 0 0; padding: 0; list-style: none; font-size: 16px; }
+    .plan li { display: grid; grid-template-columns: 22px minmax(0, 1fr); padding: 6px 0; }
+    .plan li span:first-child { color: var(--dim); }
+    .plan .next { color: var(--ink); font-weight: 500; }
+    .plan .off { color: var(--dim); }
 
-    .band { margin-top: 112px; background: var(--lime); padding-top: 88px; padding-bottom: 96px; }
-    .band section { padding-top: 0; }
-    .cols { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
-    .cols h3 { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); font-size: 15px; font-weight: 700; }
-    .cols ul { list-style: none; margin: 0; padding: 0; }
-    .cols li { padding: 9px 0 9px 26px; position: relative; border-bottom: 1px solid rgba(16, 17, 0, .16); font-size: 16px; line-height: 1.4; }
-    .cols li::before { position: absolute; left: 0; top: 9px; width: 18px; text-align: center; font-weight: 700; }
-    .done li::before { content: "✓"; }
-    .next li::before { content: "→"; }
-    .out li { color: var(--ink2); }
-    .out li::before { content: "–"; }
+    .col pre { margin: 14px 0 0; padding: 16px 18px; background: var(--soft); border-radius: 8px; font: 14px/1.8 var(--mono); overflow-x: auto; }
+    .col pre .c { color: var(--dim); }
 
-    .build { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
-    .build p { margin: 16px 0 0; color: var(--grey); }
-    .build .btn { margin-top: 24px; }
-    .term { margin: 0; background: #1e1f22; color: #d7dae0; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0, 0, 0, .5); }
-    .term .bar { height: 28px; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: #2b2c30; border-bottom: 1px solid #111214; }
-    .term .bar i { width: 12px; height: 12px; border-radius: 50%; display: block; }
-    .term .bar i:nth-child(1) { background: #ff5f57; } .term .bar i:nth-child(2) { background: #febc2e; } .term .bar i:nth-child(3) { background: #28c840; }
-    .term pre { margin: 0; padding: 18px 20px; font: 14px/24px var(--mono); overflow-x: auto; }
-    .term .p { color: #98c379; } .term .c { color: #7f848e; }
+    .foot { margin-top: 104px; padding: 24px 0 56px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; color: var(--dim); }
+    .foot span:last-child { margin-left: auto; display: flex; gap: 20px; }
+    .foot a { text-decoration: none; }
+    .foot a:hover { color: var(--ink); }
 
-    footer { margin-top: 120px; border-top: 1px solid var(--rule); }
-    footer .in { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding-top: 28px; padding-bottom: 40px; font-size: 14px; color: var(--grey); }
-    footer .paw { width: 18px; height: 18px; background: var(--ink); -webkit-mask: url(images/logo-96.png) center / contain no-repeat; mask: url(images/logo-96.png) center / contain no-repeat; }
-    footer b { color: var(--ink); margin-left: -16px; }
-    footer nav { margin-left: auto; display: flex; gap: 20px; }
-    footer a { color: var(--ink); text-underline-offset: 3px; }
-
-    @media (max-width: 900px) {
-      .title { grid-template-columns: minmax(0, 1fr); }
-      .keys { grid-template-columns: minmax(0, 1fr); }
-      .cols { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-      .build { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-    }
     @media (max-width: 760px) {
-      .menubar .wide { display: none; }
-      .desk { background: linear-gradient(to bottom, var(--lime) 0, var(--lime) calc(100% - 120px), var(--paper) calc(100% - 120px)); }
-      .what p { font-size: 17px; }
-      section { padding-top: 80px; }
-      .band { margin-top: 80px; padding-top: 64px; padding-bottom: 72px; }
-      .row { grid-template-columns: 96px minmax(0, 1fr); }
-      footer nav { margin-left: 0; width: 100%; }
+      body { font-size: 17px; }
+      .col { padding: 0 20px; }
+      header { padding-top: 32px; }
+      h1 { margin-top: 48px; font-size: 32px; }
+      .col section { margin-top: 64px; }
+      .foot span:last-child { margin-left: 0; }
     }
-
-    /* ==================== GECKON WINDOW ====================
-       Drawn from geckon's own code: theme.rs (geckon Dark), workspace.rs
-       (side bar 260, AI panel 420, terminal 260, status bar 24, tabs 32),
-       file_tree.rs, tests_panel.rs, problems_panel.rs, ai_panel.rs,
-       picker.rs and editor.rs (Menlo 13 on 20 px lines). */
-    .gk {
-      --gk-bg: #1e1f22; --gk-panel: #1a1b1e; --gk-bar: #17181a; --gk-popup: #232428;
-      --gk-popup-border: #3a3d44; --gk-border: #2c2e33; --gk-input: #26282d; --gk-hover: #26282d;
-      --gk-sel: #2c313a; --gk-cur: #26282d; --gk-bubble: #2c313a; --gk-block: #131416;
-      --gk-text: #d7dae0; --gk-soft: #abb2bf; --gk-dim: #7f848e; --gk-status: #9da5b4;
-      --gk-ln: #5c6370; --gk-accent: #61afef; --gk-err: #e06c75; --gk-warn: #e5c07b; --gk-added: #98c379;
-      --gk-mono: Menlo, "SF Mono", ui-monospace, "JetBrains Mono", monospace;
-      --gk-ui: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      /* Wider than the text column, as wide as a window on a laptop. */
-      width: min(1280px, calc(100vw - 48px));
-      margin-left: calc(50% - min(640px, 50vw - 24px));
-      height: 680px;
-      background: var(--gk-bg);
-      border: 1px solid #3a3d44;
-      border-radius: 12px;
-      overflow: hidden;
-      color: var(--gk-text);
-      font: 13px/1.4 var(--gk-ui);
-      text-align: left;
-      letter-spacing: 0;
-    }
-    .gk button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: inherit; }
-    .gk [hidden] { display: none !important; }
-
-    /* The macOS title bar: the system's, with the window's title. */
-    .gk-title { height: 28px; flex: none; position: relative; display: flex; align-items: center; justify-content: center; background: #2b2c30; border-bottom: 1px solid #111214; color: #c9ccd3; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; padding: 0 80px; }
-    .gk-title span#gk-wtitle { overflow: hidden; text-overflow: ellipsis; }
-    .gk-lights { position: absolute; left: 12px; top: 8px; display: flex; gap: 8px; }
-    .gk-lights i { width: 12px; height: 12px; border-radius: 50%; display: block; }
-    .gk-lights i:nth-child(1) { background: #ff5f57; }
-    .gk-lights i:nth-child(2) { background: #febc2e; }
-    .gk-lights i:nth-child(3) { background: #28c840; }
-
-    .gk-body { flex: 1; min-height: 0; display: flex; position: relative; }
-    .gk-centre { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-
-    /* Side bar: files, tests or problems. */
-    .gk-side { width: 260px; flex: none; background: var(--gk-panel); border-right: 1px solid var(--gk-border); display: flex; flex-direction: column; font-size: 12px; color: var(--gk-soft); }
-    .gk-pane { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-    .gk-head { height: 32px; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-bottom: 1px solid var(--gk-border); color: var(--gk-dim); font-size: 12px; white-space: nowrap; }
-    .gk-head > span:first-child { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-    .gk-head .pass { color: var(--gk-added); }
-    .gk-head .fail { color: var(--gk-err); }
-    .gk-link { color: var(--gk-accent); flex: none; }
-    .gk-link:hover { color: var(--gk-text); }
-    .gk-links { display: flex; gap: 12px; flex: none; }
-    .gk-dl { color: var(--gk-dim); font-size: 11px; }
-    .gk-dl:hover { color: var(--gk-accent); }
-    .gk-rows { flex: 1; overflow: auto; }
-    .gk-row { height: 22px; width: 100%; display: flex; align-items: center; padding-right: 8px; white-space: nowrap; overflow: hidden; }
-    .gk-row:hover { background: var(--gk-hover) !important; }
-    .gk-row.sel { background: var(--gk-sel); }
-    .gk-row .a { width: 14px; flex: none; color: var(--gk-dim); font-size: 10px; }
-    .gk-row.mod { color: var(--gk-warn); }
-    .gk-list { flex: 1; overflow: auto; }
-    .gk-note { padding: 12px; color: var(--gk-dim); line-height: 1.5; }
-    .gk-tr { min-height: 22px; display: flex; align-items: center; gap: 8px; padding: 0 12px; color: var(--gk-text); white-space: nowrap; cursor: pointer; }
-    .gk-tr:hover { background: var(--gk-hover); }
-    .gk-tr .x { width: 10px; flex: none; color: var(--gk-err); }
-    .gk-tr .w { color: var(--gk-warn); }
-    .gk-tr .n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-    .gk-tr .at { color: var(--gk-dim); flex: none; }
-    .gk-out { padding: 0 12px 0 30px; color: var(--gk-dim); white-space: pre-wrap; font: 11px/16px var(--gk-mono); }
-
-    /* Tabs. */
-    .gk-tabs { height: 32px; flex: none; display: flex; background: var(--gk-bar); border-bottom: 1px solid var(--gk-border); font-size: 12px; overflow-x: auto; scrollbar-width: none; }
-    .gk-tabs::-webkit-scrollbar { display: none; }
-    .gk-tab { display: flex; align-items: center; gap: 8px; padding: 0 8px 0 12px; border-right: 1px solid var(--gk-border); color: var(--gk-dim); white-space: nowrap; cursor: pointer; flex: none; }
-    .gk-tab.on { background: var(--gk-bg); color: var(--gk-text); }
-    .gk-tab .x { width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; border-radius: 2px; }
-    .gk-tab .x:hover { background: var(--gk-hover); }
-
-    /* Editor. */
-    .gk-ed { flex: 1; min-height: 0; position: relative; background: var(--gk-bg); }
-    .gk-scroll { position: absolute; inset: 0; overflow: auto; }
-    .gk-inner { display: flex; min-width: 100%; min-height: 100%; padding-bottom: 200px; font: 13px/20px var(--gk-mono); }
-    .gk-gutter { position: sticky; left: 0; z-index: 2; flex: none; width: 5ch; padding-right: 1ch; text-align: right; color: var(--gk-ln); background: var(--gk-bg); user-select: none; }
-    .gk-gutter div { height: 20px; }
-    .gk-gutter .cur { color: var(--gk-soft); background: var(--gk-cur); }
-    .gk-code { position: relative; flex: 1; min-width: 0; }
-    .gk-hl { margin: 0; font: inherit; white-space: pre; color: var(--gk-text); }
-    .gk-hl .l { height: 20px; padding-right: 40px; }
-    .gk-hl .l.cur { background: var(--gk-cur); }
-    .gk-hl .l.ai { background: #3fb95026; }
-    .gk-hl .l.flash { background: #e5c07b33; }
-    .gk-src { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0 40px 0 0; border: 0; outline: 0; resize: none; overflow: hidden; background: transparent; color: transparent; caret-color: #61afef; font: inherit; white-space: pre; tab-size: 4; z-index: 1; }
-    .gk-src::selection { background: #3d6fb480; color: transparent; }
-    .gk .k { color: #c678dd; } .gk .f { color: #61afef; } .gk .t { color: #e5c07b; } .gk .s { color: #98c379; }
-    .gk .c { color: #d19a66; } .gk .m { color: #7f848e; } .gk .o { color: #56b6c2; } .gk .p { color: #abb2bf; }
-    .gk-start { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--gk-dim); font-size: 13px; }
-    .gk-start h3 { margin: 0; font-size: 20px; font-weight: 400; color: var(--gk-text); }
-    .gk-start p { margin: 0 0 12px; }
-    .gk-tip { width: min(360px, 90%); display: flex; justify-content: space-between; }
-    .gk-tip b { font-weight: 400; color: var(--gk-text); }
-
-    /* Terminal: no header, under the editor. */
-    .gk-term { height: 260px; flex: none; border-top: 1px solid var(--gk-border); background: var(--gk-bar); overflow: auto; padding: 4px 8px; font: 13px/20px var(--gk-mono); color: var(--gk-text); white-space: pre-wrap; cursor: text; }
-    .gk-term .in { display: flex; }
-    .gk-term input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--gk-text); font: inherit; padding: 0; caret-color: #61afef; }
-    .gk-term .e { color: var(--gk-err); } .gk-term .ok { color: var(--gk-added); } .gk-term .d { color: var(--gk-dim); } .gk-term .pr { color: var(--gk-added); }
-
-    /* AI panel. */
-    .gk-ai { width: 420px; flex: none; background: var(--gk-panel); border-left: 1px solid var(--gk-border); display: flex; flex-direction: column; font-size: 13px; }
-    .gk-msgs { flex: 1; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
-    .gk-msgs code { font-family: var(--gk-mono); font-size: 12px; color: var(--gk-warn); }
-    .gk-user { background: var(--gk-bubble); border-radius: 6px; padding: 8px; }
-    .gk-under { margin-top: -6px; }
-    .gk-notice { font-size: 12px; color: var(--gk-dim); }
-    .gk-notice .gk-dl { font-size: 12px; color: var(--gk-accent); }
-    .gk-suggest { width: 100%; padding: 8px; border-radius: 6px; border: 1px dashed #3a3d44 !important; color: var(--gk-soft) !important; font-size: 12px !important; }
-    .gk-suggest:hover { border-color: var(--gk-accent) !important; color: var(--gk-text) !important; }
-    .gk-card { border: 1px solid var(--gk-border); border-radius: 6px; background: var(--gk-block); overflow: hidden; }
-    .gk-card.ask { border-color: var(--gk-accent); }
-    .gk-card .h { display: flex; justify-content: space-between; gap: 12px; padding: 4px 8px; border-bottom: 1px solid var(--gk-border); font-size: 11px; color: var(--gk-dim); white-space: nowrap; }
-    .gk-card .h span:first-child { overflow: hidden; text-overflow: ellipsis; }
-    .gk-card .b { padding: 4px 8px; font: 12px/18px var(--gk-mono); white-space: pre; overflow-x: auto; }
-    .gk-card .o { padding: 0 8px 4px; font: 11px/16px var(--gk-mono); color: var(--gk-dim); white-space: pre-wrap; }
-    .gk-card .d { padding: 4px 0; font: 12px/18px var(--gk-mono); white-space: pre; overflow-x: auto; }
-    .gk-card .d div { padding: 0 8px; }
-    .gk-card .d .ad { background: #3fb95026; }
-    .gk-foot { flex: none; padding: 12px; border-top: 1px solid var(--gk-border); display: flex; flex-direction: column; gap: 8px; }
-    .gk-working { font-size: 12px; color: var(--gk-dim); display: flex; gap: 12px; }
-    .gk-ask { height: 96px; padding: 8px; border-radius: 6px; border: 1px solid var(--gk-border); background: var(--gk-input); color: var(--gk-text); font: 13px/20px var(--gk-mono); resize: none; outline: 0; }
-    .gk-ask::placeholder { color: #5c6370; }
-    .gk-ask:focus { border-color: #3d4a5c; }
-    .gk-typing::after { content: "▍"; color: var(--gk-accent); animation: gk-blink 1s steps(1) infinite; }
-    @keyframes gk-blink { 50% { opacity: 0; } }
-
-    /* Status bar: switches are plain text, on #d7dae0, off #7f848e. */
-    .gk-status { height: 24px; flex: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 12px; background: var(--gk-bar); border-top: 1px solid var(--gk-border); color: var(--gk-status); font-size: 12px; white-space: nowrap; overflow: hidden; }
-    .gk-grp { display: flex; align-items: center; gap: 16px; min-width: 0; overflow: hidden; }
-    .gk-sw { color: var(--gk-dim); }
-    .gk-sw.on { color: var(--gk-text); }
-    .gk-sw:hover, .gk-branch:hover { color: var(--gk-accent); }
-    .gk-path { overflow: hidden; text-overflow: ellipsis; }
-
-    /* Go to File and the command palette (picker.rs). */
-    .gk-veil { position: absolute; inset: 28px 0 0; z-index: 20; }
-    .gk-pal { position: absolute; top: 72px; left: 50%; transform: translateX(-50%); width: min(560px, calc(100% - 24px)); background: var(--gk-popup); border: 1px solid var(--gk-popup-border); border-radius: 6px; box-shadow: 0 10px 15px -3px rgba(0,0,0,.4), 0 4px 6px -4px rgba(0,0,0,.4); overflow: hidden; font-size: 13px; }
-    .gk-pal input { display: block; width: 100%; height: 36px; padding: 8px 12px; border: 0; border-bottom: 1px solid var(--gk-popup-border); background: var(--gk-input); color: var(--gk-text); font: 13px var(--gk-mono); outline: 0; }
-    .gk-pal input::placeholder { color: #5c6370; }
-    .gk-pal .list { max-height: 312px; overflow: auto; }
-    .gk-pal .it { height: 26px; display: flex; align-items: center; padding: 0 12px; white-space: nowrap; cursor: pointer; }
-    .gk-pal .it.on { background: var(--gk-sel); }
-    .gk-pal .it .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-    .gk-pal .it .dir { color: var(--gk-dim); margin-left: 8px; overflow: hidden; text-overflow: ellipsis; }
-    .gk-pal .it .key { color: var(--gk-dim); padding-left: 12px; }
-    .gk-pal .it b { color: var(--gk-accent); font-weight: 400; }
-    .gk-pal .none { height: 26px; display: flex; align-items: center; padding: 0 12px; color: var(--gk-dim); }
-
-    .gk-toast { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); max-width: calc(100% - 24px); background: var(--gk-popup); border: 1px solid var(--gk-popup-border); border-radius: 6px; color: var(--gk-text); padding: 8px 12px; font-size: 12px; z-index: 30; opacity: 0; transition: opacity .2s; pointer-events: none; }
-    .gk-toast.show { opacity: 1; }
-
-    @media (max-width: 1180px) {
-      .gk-ai { width: 340px; }
-      .gk-side { width: 220px; }
-    }
-    @media (max-width: 900px) {
-      .gk-ai { width: 300px; }
-      .gk-side { width: 200px; }
-    }
-    /* On a phone the side bar and the AI panel come over the editor. */
-    @media (max-width: 760px) {
-      .gk { height: 600px; width: calc(100vw - 32px); margin-left: calc(50% - 50vw + 16px); }
-      .gk-side, .gk-ai { position: absolute; top: 0; bottom: 0; z-index: 10; width: 100%; border: 0; }
-      .gk-side { left: 0; }
-      .gk-ai { right: 0; }
-      .gk-term { height: 200px; }
-      .gk-narrow-hide { display: none; }
-      .gk-title { padding: 0 64px; }
-    }
-
-    /* The window fills the content width, on every screen. */
-    .screen > .gk { width: 100%; margin: 0; }
-    @media (max-width: 760px) { .screen > .gk { width: 100%; margin: 0; height: 560px; } }
   </style>
 </head>
 <body>
-  <div class="desk">
-    <header class="menubar">
-      <span class="paw" aria-hidden="true"></span>
-      <a class="app" href="#">geckon</a>
-      <a class="wide" href="#editor-window" data-open-file="README.md">Docs</a>
-      <a href="#roadmap">Roadmap</a>
-      <a class="wide" href="#build">Build</a>
-      <a href="https://github.com/bervinov/geckon-ide" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <span class="right wide">Not released yet</span>
+  <div class="col">
+    <header>
+      <a class="logo" href="#"><img src="images/logo-96.png" width="28" height="28" alt="">geckon</a>
+      <nav aria-label="Primary">
+        <a href="#roadmap">Roadmap</a>
+        <a href="https://github.com/bervinov/geckon-ide" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
     </header>
 
-    <div class="pad"><div class="in title">
-      <h1>geckon</h1>
-      <div class="what">
-        <p>A native code editor for macOS with an AI assistant built in. Written in Rust on GPUI and drawn by the GPU. Open source, MIT.</p>
-        <div class="acts">
-          <a class="btn dark" href="https://github.com/bervinov/geckon-ide" target="_blank" rel="noopener noreferrer">Star on GitHub</a>
-          <a class="btn line" href="#build">Build it yourself</a>
-        </div>
-      </div>
-    </div></div>
-
-    <div class="pad"><div class="in screen">
-      <div class="gk editor-shell" id="editor-window" role="application" aria-label="geckon's window, drawn in the browser">
-        <div class="gk-title"><span class="gk-lights" aria-hidden="true"><i></i><i></i><i></i></span><span id="gk-wtitle">README.md — tour — geckon</span></div>
-        <div class="gk-body">
-          <aside class="gk-side" id="gk-side" aria-label="Side bar">
-            <div class="gk-pane" data-pane="files">
-              <div class="gk-head"><span>tour</span></div>
-              <div class="gk-rows" id="gk-rows"></div>
-            </div>
-            <div class="gk-pane" data-pane="tests" hidden>
-              <div class="gk-head"><span id="gk-th">Not run yet</span><button class="gk-link" id="gk-run" type="button">Run</button></div>
-              <div class="gk-list" id="gk-tests"></div>
-            </div>
-            <div class="gk-pane" data-pane="problems" hidden>
-              <div class="gk-head"><span id="gk-ph">No problems</span><button class="gk-link" id="gk-errors-only" type="button">Errors only</button></div>
-              <div class="gk-list" id="gk-probs"></div>
-            </div>
-          </aside>
-          <div class="gk-centre">
-            <div class="gk-tabs" id="gk-tabs"></div>
-            <div class="gk-ed">
-              <div class="gk-scroll" id="gk-scroll">
-                <div class="gk-inner">
-                  <div class="gk-gutter" id="gk-gutter"></div>
-                  <div class="gk-code">
-                    <pre class="gk-hl" id="gk-hl"></pre>
-                    <textarea class="gk-src" id="gk-src" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Editor"></textarea>
-                  </div>
-                </div>
-              </div>
-              <div class="gk-start" id="gk-start" hidden>
-                <h3>No file is open</h3>
-                <p>Pick a file in the list, or:</p>
-                <div class="gk-tip"><span>Go to File</span><b>⌘P</b></div>
-                <div class="gk-tip"><span>Find in Files</span><b>⇧⌘F</b></div>
-                <div class="gk-tip"><span>Toggle AI Panel</span><b>⌘L</b></div>
-                <div class="gk-tip"><span>Show Source Control</span><b>⌃⇧G</b></div>
-                <div class="gk-tip"><span>Toggle Terminal</span><b>⌃`</b></div>
-                <div class="gk-tip"><span>Open Settings</span><b>⌘,</b></div>
-                <div class="gk-tip"><span>Every command, by name</span><b>⇧⌘P</b></div>
-              </div>
-            </div>
-            <div class="gk-term" id="gk-term" hidden></div>
-          </div>
-          <aside class="gk-ai" id="gk-ai" aria-label="AI panel">
-            <div class="gk-head"><span>AI  ·  claude-opus-5-5</span><span class="gk-links"><button class="gk-dl" id="gk-key" type="button">API key</button><button class="gk-dl" id="gk-newchat" type="button">New chat</button></span></div>
-            <div class="gk-msgs" id="gk-msgs"></div>
-            <div class="gk-foot">
-              <div class="gk-working" id="gk-working" hidden><span id="gk-working-text">Working…</span><button class="gk-dl" id="gk-stop" type="button">Stop</button></div>
-              <textarea class="gk-ask" id="gk-ask" placeholder="Ask about this file, or ask for a change…" aria-label="Message the assistant"></textarea>
-            </div>
-          </aside>
-        </div>
-        <footer class="gk-status">
-          <div class="gk-grp">
-            <button class="gk-sw" id="gk-sw-files" type="button">Files</button>
-            <span class="gk-branch" id="gk-branch">⎇ main</span>
-            <span class="gk-path" id="gk-path"></span>
-          </div>
-          <div class="gk-grp">
-            <span class="gk-narrow-hide" id="gk-pos"></span>
-            <button class="gk-sw gk-narrow-hide" id="gk-sw-problems" type="button">Problems</button>
-            <button class="gk-sw" id="gk-sw-tests" type="button">Tests</button>
-            <button class="gk-sw gk-narrow-hide" id="gk-sw-debug" type="button">Debug</button>
-            <button class="gk-sw" id="gk-sw-term" type="button">Terminal</button>
-            <button class="gk-sw" id="gk-sw-ai" type="button">AI</button>
-          </div>
-        </footer>
-        <div class="gk-toast" id="gk-toast" role="status"></div>
-      </div>
-    </div></div>
+    <h1>A code editor for the Mac, with an assistant built in.</h1>
+    <p class="lede">The assistant reads your project, edits it, runs what you allow and checks the result with the tests. You keep the changes you want.</p>
+    <ul class="facts">
+      <li>Native, Rust on GPUI</li>
+      <li>Anthropic, OpenAI, DeepSeek</li>
+      <li>MIT</li>
+      <li>Not released yet</li>
+    </ul>
   </div>
 
-  <div class="pad"><div class="in">
-    <p class="note">This is geckon’s window, running in your browser. Open any file, press <button type="button" data-palette>⇧⌘P</button>, or ask the assistant to fix the bug in src/auth.rs. Here it plays a script and calls no model.</p>
-  </div></div>
+  <main>
+    <div class="col">
+      <section id="assistant">
+        <h2>The assistant</h2>
+        <p>A chat beside the code. It reads, edits and creates files, runs commands, drives the debugger and runs the tests, then reads what failed and tries again.</p>
+        <p>Nothing runs until you press Allow. You go through its changes one by one, keep or undo each, or go back to before any message. It talks to the models of Anthropic, OpenAI or DeepSeek, with a key of your own, kept in the macOS Keychain.</p>
+        <ul class="keys">
+          <li><span>Open the assistant</span><kbd>⌘L</kbd></li>
+          <li><span>Edit a selection from a sentence</span><kbd>⌘K</kbd></li>
+          <li><span>Review its changes</span><kbd>⇧⌘R</kbd></li>
+        </ul>
+      </section>
 
-  <div class="pad"><div class="in">
-    <section id="features">
-      <h2>What it does, and the key for it</h2>
-      <p class="lead">Every key here works in the window above, as it does in geckon.</p>
-      <div class="keys">
-        <div class="row"><div class="caps"><kbd>⌘</kbd><kbd>L</kbd></div><div><h3>The assistant</h3><p>Reads, edits and creates files, runs a command once you allow it, drives the debugger and runs the tests. Models of Anthropic, OpenAI or DeepSeek, with your own key in the Keychain. <a href="#editor-window" data-open-file="docs/assistant.md">docs/assistant.md</a></p></div></div>
-        <div class="row"><div class="caps"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>R</kbd></div><div><h3>Review its changes</h3><p>Go through what it changed one change at a time and keep or undo each. Checkpoints take you back to before any message.</p></div></div>
-        <div class="row"><div class="caps"><kbd>⌘</kbd><kbd>K</kbd></div><div><h3>Edit from a sentence</h3><p>Select code and say what to change. Multiple cursors, folding, sticky scroll, two panes, snippets and 32 themes. <a href="#editor-window" data-open-file="docs/editor.md">docs/editor.md</a></p></div></div>
-        <div class="row"><div class="caps"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>M</kbd></div><div><h3>Problems</h3><p>Language servers for Rust, Go, C/C++, Python and TypeScript: completion, rename, references, quick fixes. Tree-sitter colours for 14 languages.</p></div></div>
-        <div class="row"><div class="caps"><kbd>F5</kbd></div><div><h3>Debugger</h3><p>LLDB through DAP: breakpoints with conditions and hit counts, stepping, variables, run to cursor.</p></div></div>
-        <div class="row"><div class="caps"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>T</kbd></div><div><h3>Tests</h3><p>Cargo, Go, pytest, Jest and node --test. A failure links to its line.</p></div></div>
-        <div class="row"><div class="caps"><kbd>⌃</kbd><kbd>⇧</kbd><kbd>G</kbd></div><div><h3>Git, built in</h3><p>Commit single changes, side-by-side diff, blame, a graph of every branch, conflicts change by change, interactive rebase. <a href="#editor-window" data-open-file="docs/git.md">docs/git.md</a></p></div></div>
-        <div class="row"><div class="caps"><kbd>⌃</kbd><kbd>`</kbd></div><div><h3>Terminal</h3><p>Under the code. In the window above, try <code>cargo test</code>.</p></div></div>
-      </div>
-    </section>
-  </div></div>
+      <section id="editor">
+        <h2>The editor</h2>
+        <p>Native, written in Rust on GPUI and drawn by the GPU. Multiple cursors, folding, sticky scroll, two panes, snippets and 32 themes. Language servers for Rust, Go, C/C++, Python and TypeScript.</p>
+        <p>LLDB with conditional breakpoints, the tests of Cargo, Go, pytest, Jest and node --test, and a terminal under the code.</p>
+        <ul class="keys">
+          <li><span>Run the tests</span><kbd>⇧⌘T</kbd></li>
+          <li><span>Start debugging</span><kbd>F5</kbd></li>
+          <li><span>Terminal</span><kbd>⌃`</kbd></li>
+        </ul>
+      </section>
 
-  <div class="band pad"><div class="in">
-    <section id="roadmap">
-      <h2>What is done, and what comes next</h2>
-      <div class="cols">
-        <div class="done"><h3>Done</h3><ul>
-          <li>Editor, languages, terminal, settings</li>
-          <li>The assistant: tools, review, checkpoints, inline edit</li>
-          <li>The assistant with the debugger, the tests and measurements</li>
-          <li>Models of Anthropic, OpenAI and DeepSeek</li>
-          <li>Git, the branch graph, interactive rebase</li>
-          <li>Themes and snippets</li>
-        </ul></div>
-        <div class="next"><h3>Next</h3><ul>
-          <li>Signing and notarisation</li>
-          <li>Updates and a download</li>
-        </ul></div>
-        <div class="out"><h3>Left out on purpose</h3><ul>
-          <li>Vim mode, the first to reconsider</li>
-          <li>Extensions</li>
-          <li>Collaboration</li>
-          <li>Remote development</li>
-        </ul></div>
-      </div>
-    </section>
-  </div></div>
+      <section id="git">
+        <h2>Git</h2>
+        <p>Commit whole files or single changes, read a side-by-side diff and the blame, see every branch on one graph. Merge conflicts change by change, rebase, interactive rebase and stash.</p>
+        <a class="open" href="https://github.com/bervinov/geckon-ide#readme" target="_blank" rel="noopener noreferrer">More in the README on GitHub</a>
+      </section>
 
-  <div class="pad"><div class="in">
-    <section id="build" class="build">
-      <div>
-        <h2>Build it yourself</h2>
-        <p>There is no download yet: that comes with signing and notarisation. Until then geckon builds from source. It needs macOS, Xcode (GPUI compiles its Metal shaders with it) and a Rust toolchain.</p>
-        <a class="btn dark" href="https://github.com/bervinov/geckon-ide" target="_blank" rel="noopener noreferrer">github.com/bervinov/geckon-ide</a>
-      </div>
-      <div class="term" role="img" aria-label="Terminal with the build commands">
-        <div class="bar"><i></i><i></i><i></i></div>
-<pre><span class="p">%</span> git clone https://github.com/bervinov/geckon-ide
-<span class="p">%</span> cd geckon-ide
-<span class="p">%</span> scripts/bundle.sh
-<span class="c"># dist/Geckon Code.app: open it, or drag it to /Applications</span>
+      <section id="roadmap">
+        <h2>Roadmap</h2>
+        <ul class="plan">
+          <li><span>✓</span><span>Editor, languages, terminal, settings</span></li>
+          <li><span>✓</span><span>The assistant: tools, review, checkpoints, inline edit</span></li>
+          <li><span>✓</span><span>The assistant with the debugger and the tests</span></li>
+          <li><span>✓</span><span>Models of Anthropic, OpenAI and DeepSeek</span></li>
+          <li><span>✓</span><span>Git, the branch graph, interactive rebase</span></li>
+          <li class="next"><span>→</span><span>Signing and notarisation, then updates and a download</span></li>
+          <li class="off"><span>·</span><span>Left out: extensions, collaboration, remote development</span></li>
+        </ul>
+        <a class="open" href="https://github.com/bervinov/geckon-ide/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">The full plan on GitHub</a>
+      </section>
 
-<span class="c"># or run it from the source tree</span>
-<span class="p">%</span> cargo run --release</pre>
-      </div>
-    </section>
-  </div></div>
+      <section id="build">
+        <h2>Not released yet</h2>
+        <p>There is no download until geckon is signed and notarised. Build it on macOS with Xcode and Rust:</p>
+<pre>git clone https://github.com/bervinov/geckon-ide
+cd geckon-ide
+scripts/bundle.sh   <span class="c"># dist/Geckon Code.app</span></pre>
+      </section>
 
-  <footer class="pad"><div class="in">
-    <span class="paw" aria-hidden="true"></span><b>geckon</b>
-    <span>© 2026 Vadim Bervinov</span>
-    <nav aria-label="Footer">
-      <a href="https://github.com/bervinov/geckon-ide" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://github.com/bervinov/geckon-ide/issues" target="_blank" rel="noopener noreferrer">Issues</a>
-      <a href="https://github.com/bervinov/geckon-ide/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
-    </nav>
-  </div></footer>
-
-  <script src="docs.js"></script>
-  <script src="app.js"></script>
-  <script>
-    {
-      document.querySelectorAll('[data-open-file]').forEach(function (link) {
-        link.addEventListener('click', function () {
-          if (window.geckon) window.geckon.open(link.getAttribute('data-open-file'));
-        });
-      });
-      document.querySelectorAll('[data-palette]').forEach(function (b) {
-        b.addEventListener('click', function () { if (window.geckon) window.geckon.palette(); });
-      });
-    }
-  </script>
+      <footer class="foot">
+        <span>© 2026 Vadim Bervinov · MIT License</span>
+        <span><a href="https://github.com/bervinov/geckon-ide" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://github.com/bervinov/geckon-ide/issues" target="_blank" rel="noopener noreferrer">Issues</a></span>
+      </footer>
+    </div>
+  </main>
 </body>
 </html>
