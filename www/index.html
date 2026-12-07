@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>geckon — a native code editor for macOS with an AI assistant</title>
   <meta name="description" content="geckon is a native, open-source code editor for macOS with an AI assistant built in. Not released yet: the code is on GitHub.">
-  <meta name="theme-color" content="#17181a">
+  <meta name="theme-color" content="#cbf703">
   <link rel="canonical" href="https://ide.geckon.io/">
   <link rel="icon" type="image/png" sizes="96x96" href="images/logo-96.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -19,94 +19,112 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The geckon logo, with the words: a native code editor for macOS with an AI assistant built in">
   <meta name="twitter:card" content="summary_large_image">
+
   <style>
-    /* Colours are geckon Dark's own (theme.rs); the type is the Mac's. */
+    /* VOICE occasion, a product's home page, said plainly
+       IDEA a Mac desktop: the logo's lime is the wallpaper, geckon's window sits on it
+       PICTURE the working geckon window itself, as on a real desktop
+       COLOUR lime #cbf703 wallpaper bands, white ground, ink #101100; the window's own dark
+       TYPE the Mac's own (SF) heavy for the name, regular for text
+       LAYOUT laptop: menu bar, name left and what it is right, window across; phone: name, text, window */
     :root {
-      --bg: #17181a;
-      --text: #d7dae0;
-      --soft: #abb2bf;
-      --dim: #7f848e;
-      --rule: #2c2e33;
-      --link: #61afef;
-      --added: #98c379;
-      --warn: #e5c07b;
-      --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif;
-      --mono: Menlo, "SF Mono", ui-monospace, monospace;
+      --lime: #cbf703;
+      --ink: #101100;
+      --ink2: #3d4214;
+      --paper: #ffffff;
+      --grey: #5d6066;
+      --rule: #e4e5e7;
+      --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --mono: "SF Mono", Menlo, ui-monospace, monospace;
     }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { background: var(--bg); }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 16px/1.6 var(--sans);
-      -webkit-font-smoothing: antialiased;
-    }
-    ::selection { background: #2c313a; }
-    a { color: var(--link); text-decoration: underline; text-decoration-color: rgba(97, 175, 239, .35); text-underline-offset: 3px; }
-    a:hover { text-decoration-color: var(--link); }
+    *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+    html { background: var(--paper); }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 var(--sys); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    a { color: inherit; }
     button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-    code, .k { font-family: var(--mono); font-size: .875em; }
-    .k { color: var(--soft); white-space: nowrap; }
+    .pad { padding-left: max(4vw, 16px); padding-right: max(4vw, 16px); }
+    .in { max-width: 1240px; margin: 0 auto; }
 
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-    .text { max-width: 680px; }
+    /* The desktop */
+    .desk { background: linear-gradient(to bottom, var(--lime) 0, var(--lime) calc(100% - 180px), var(--paper) calc(100% - 180px)); }
+    .menubar { height: 30px; display: flex; align-items: center; gap: 22px; padding: 0 max(4vw, 16px); background: rgba(255, 255, 255, .38); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); font-size: 13.5px; position: sticky; top: 0; z-index: 40; }
+    .menubar a { text-decoration: none; }
+    .menubar .paw { width: 16px; height: 16px; background: var(--ink); -webkit-mask: url(images/logo-96.png) center / contain no-repeat; mask: url(images/logo-96.png) center / contain no-repeat; }
+    .menubar .app { font-weight: 700; margin-left: -12px; }
+    .menubar .right { margin-left: auto; color: var(--ink2); }
+    .menubar a:hover { text-decoration: underline; }
 
-    .top { display: flex; align-items: center; gap: 24px; height: 64px; font-size: 14px; }
-    .top .name { display: inline-flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; }
-    .top .name img { width: 20px; height: 20px; display: block; }
-    .top nav { margin-left: auto; display: flex; gap: 20px; }
-    .top nav a { color: var(--dim); text-decoration: none; }
-    .top nav a:hover { color: var(--text); }
+    .title { display: grid; grid-template-columns: auto minmax(0, 470px); justify-content: space-between; align-items: end; gap: 24px 48px; padding-top: clamp(40px, 7vw, 96px); padding-bottom: 40px; }
+    h1 { margin: 0; font-size: clamp(76px, 13vw, 168px); line-height: .84; font-weight: 800; letter-spacing: -.055em; }
+    .what p { margin: 0; font-size: 19px; line-height: 1.45; }
+    .what .acts { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 21px; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .btn.dark { background: var(--ink); color: var(--lime); }
+    .btn.dark:hover { background: #2a2d10; }
+    .btn.line { border: 1.5px solid var(--ink); }
+    .btn.line:hover { background: rgba(0, 0, 0, .06); }
 
-    .intro { padding-top: 72px; padding-bottom: 48px; }
-    .intro img { width: 44px; height: 44px; display: block; margin-bottom: 28px; }
-    h1 { margin: 0; font-size: 44px; line-height: 1.12; font-weight: 600; letter-spacing: -.02em; color: #fff; }
-    .intro p { margin: 20px 0 0; font-size: 19px; line-height: 1.55; color: var(--soft); }
-    .intro p.repo { font-size: 16px; }
+    .screen { padding-bottom: 0; }
+    .screen > .gk { width: 100%; margin: 0; box-shadow: 0 0 0 1px rgba(0, 0, 0, .45), 0 24px 60px rgba(30, 34, 0, .35); }
+    .note { margin: 14px 0 0; font-size: 14px; color: var(--grey); }
+    .note button { font-family: var(--mono); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; color: var(--ink); }
 
-    .stage > .gk { width: 100%; margin: 0; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .7); }
-    .under { margin: 16px 0 0; font-size: 14px; color: var(--dim); }
-    .under button { color: var(--soft); font-family: var(--mono); font-size: 13px; text-decoration: underline; text-decoration-color: #4a4d55; text-underline-offset: 3px; }
-    .under button:hover { color: var(--text); }
+    /* Sections */
+    section { padding-top: 112px; }
+    h2 { margin: 0; font-size: clamp(32px, 4vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -.03em; max-width: 16em; }
+    .lead { margin: 16px 0 0; color: var(--grey); max-width: 36em; }
 
-    section { padding-top: 96px; }
-    h2 { margin: 0 0 20px; font-size: 22px; font-weight: 600; letter-spacing: -.01em; color: #fff; }
-    section > .wrap > p { margin: 0 0 16px; color: var(--soft); }
+    .keys { margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; border-top: 2px solid var(--ink); }
+    .row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+    .caps { display: flex; gap: 4px; align-items: flex-start; }
+    kbd { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 7px; border-radius: 6px; background: #f4f5f6; border: 1px solid #d5d7da; border-bottom-width: 3px; font: 600 13px/1 var(--sys); color: var(--ink); }
+    .row h3 { margin: 2px 0 0; font-size: 17px; font-weight: 700; }
+    .row p { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: var(--grey); }
+    .row a { font: 13px var(--mono); color: var(--ink); text-underline-offset: 3px; }
 
-    dl { margin: 8px 0 0; border-top: 1px solid var(--rule); }
-    dl > div { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
-    dt { font-weight: 600; color: var(--text); }
-    dd { margin: 0; color: var(--soft); }
-    dd a { font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+    .band { margin-top: 112px; background: var(--lime); padding-top: 88px; padding-bottom: 96px; }
+    .band section { padding-top: 0; }
+    .cols { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+    .cols h3 { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); font-size: 15px; font-weight: 700; }
+    .cols ul { list-style: none; margin: 0; padding: 0; }
+    .cols li { padding: 9px 0 9px 26px; position: relative; border-bottom: 1px solid rgba(16, 17, 0, .16); font-size: 16px; line-height: 1.4; }
+    .cols li::before { position: absolute; left: 0; top: 9px; width: 18px; text-align: center; font-weight: 700; }
+    .done li::before { content: "✓"; }
+    .next li::before { content: "→"; }
+    .out li { color: var(--ink2); }
+    .out li::before { content: "–"; }
 
-    .plan {
-      margin: 8px 0 0; padding: 20px 24px;
-      background: #131416; border: 1px solid var(--rule); border-radius: 6px;
-      font: 13px/22px var(--mono); color: var(--text);
-    }
-    .plan .ln { padding-left: 4ch; text-indent: -4ch; }
-    .plan .note { margin-top: 22px; }
-    .plan .x { color: var(--added); }
-    .plan .o { color: var(--dim); }
-    .plan .n { color: var(--warn); }
-    .plan .c { color: var(--dim); }
+    .build { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+    .build p { margin: 16px 0 0; color: var(--grey); }
+    .build .btn { margin-top: 24px; }
+    .term { margin: 0; background: #1e1f22; color: #d7dae0; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0, 0, 0, .5); }
+    .term .bar { height: 28px; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: #2b2c30; border-bottom: 1px solid #111214; }
+    .term .bar i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+    .term .bar i:nth-child(1) { background: #ff5f57; } .term .bar i:nth-child(2) { background: #febc2e; } .term .bar i:nth-child(3) { background: #28c840; }
+    .term pre { margin: 0; padding: 18px 20px; font: 14px/24px var(--mono); overflow-x: auto; }
+    .term .p { color: #98c379; } .term .c { color: #7f848e; }
 
     footer { margin-top: 120px; border-top: 1px solid var(--rule); }
-    footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-top: 24px; padding-bottom: 40px; font-size: 14px; color: var(--dim); }
-    footer a { color: var(--dim); }
-    footer a:hover { color: var(--text); }
+    footer .in { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding-top: 28px; padding-bottom: 40px; font-size: 14px; color: var(--grey); }
+    footer .paw { width: 18px; height: 18px; background: var(--ink); -webkit-mask: url(images/logo-96.png) center / contain no-repeat; mask: url(images/logo-96.png) center / contain no-repeat; }
+    footer b { color: var(--ink); margin-left: -16px; }
+    footer nav { margin-left: auto; display: flex; gap: 20px; }
+    footer a { color: var(--ink); text-underline-offset: 3px; }
 
+    @media (max-width: 900px) {
+      .title { grid-template-columns: minmax(0, 1fr); }
+      .keys { grid-template-columns: minmax(0, 1fr); }
+      .cols { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+      .build { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    }
     @media (max-width: 760px) {
-      .wrap { padding: 0 16px; }
-      .top nav a.wide { display: none; }
-      .intro { padding-top: 40px; padding-bottom: 32px; }
-      h1 { font-size: 34px; }
-      .intro p { font-size: 17px; }
-      .stage > .gk { width: calc(100vw - 16px); margin-left: -8px; }
-      section { padding-top: 72px; }
-      dl > div { grid-template-columns: 1fr; gap: 4px; }
-      .plan { padding: 16px; font-size: 12px; }
+      .menubar .wide { display: none; }
+      .desk { background: linear-gradient(to bottom, var(--lime) 0, var(--lime) calc(100% - 120px), var(--paper) calc(100% - 120px)); }
+      .what p { font-size: 17px; }
+      section { padding-top: 80px; }
+      .band { margin-top: 80px; padding-top: 64px; padding-bottom: 72px; }
+      .row { grid-template-columns: 96px minmax(0, 1fr); }
+      footer nav { margin-left: 0; width: 100%; }
     }
 
     /* ==================== GECKON WINDOW ====================
@@ -289,163 +307,197 @@
       .gk-title { padding: 0 64px; }
     }
 
-    /* The window fills the column. */
-    .stage > .gk { width: 100%; margin: 0; }
-    @media (max-width: 760px) { .stage > .gk { width: calc(100vw - 16px); margin-left: -8px; } }
+    /* The window fills the content width, on every screen. */
+    .screen > .gk { width: 100%; margin: 0; }
+    @media (max-width: 760px) { .screen > .gk { width: 100%; margin: 0; height: 560px; } }
   </style>
 </head>
 <body>
-  <header class="wrap top">
-    <a class="name" href="#"><img src="images/logo-96.png" width="20" height="20" alt="">geckon</a>
-    <nav aria-label="Primary">
+  <div class="desk">
+    <header class="menubar">
+      <span class="paw" aria-hidden="true"></span>
+      <a class="app" href="#">geckon</a>
       <a class="wide" href="#editor-window" data-open-file="README.md">Docs</a>
       <a href="#roadmap">Roadmap</a>
+      <a class="wide" href="#build">Build</a>
       <a href="https://github.com/bervinov/geckon-ide" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </nav>
-  </header>
+      <span class="right wide">Not released yet</span>
+    </header>
 
-  <main>
-    <div class="wrap intro">
-      <div class="text">
-        <img src="images/logo-96.png" width="44" height="44" alt="">
-        <h1>A native code editor for macOS, with an AI assistant built in.</h1>
-        <p>Written in Rust on GPUI, the framework Zed is built on, and drawn by the GPU. Open source, under the MIT license.</p>
-        <p class="repo">Not released yet: there is no download, so you build it yourself from <a href="https://github.com/bervinov/geckon-ide" target="_blank" rel="noopener noreferrer">github.com/bervinov/geckon-ide</a>.</p>
+    <div class="pad"><div class="in title">
+      <h1>geckon</h1>
+      <div class="what">
+        <p>A native code editor for macOS with an AI assistant built in. Written in Rust on GPUI and drawn by the GPU. Open source, MIT.</p>
+        <div class="acts">
+          <a class="btn dark" href="https://github.com/bervinov/geckon-ide" target="_blank" rel="noopener noreferrer">Star on GitHub</a>
+          <a class="btn line" href="#build">Build it yourself</a>
+        </div>
       </div>
-    </div>
+    </div></div>
 
-    <div class="wrap stage">
-    <div class="gk editor-shell" id="editor-window" role="application" aria-label="geckon's window, drawn in the browser">
-      <div class="gk-title"><span class="gk-lights" aria-hidden="true"><i></i><i></i><i></i></span><span id="gk-wtitle">README.md — tour — geckon</span></div>
-      <div class="gk-body">
-        <aside class="gk-side" id="gk-side" aria-label="Side bar">
-          <div class="gk-pane" data-pane="files">
-            <div class="gk-head"><span>tour</span></div>
-            <div class="gk-rows" id="gk-rows"></div>
-          </div>
-          <div class="gk-pane" data-pane="tests" hidden>
-            <div class="gk-head"><span id="gk-th">Not run yet</span><button class="gk-link" id="gk-run" type="button">Run</button></div>
-            <div class="gk-list" id="gk-tests"></div>
-          </div>
-          <div class="gk-pane" data-pane="problems" hidden>
-            <div class="gk-head"><span id="gk-ph">No problems</span><button class="gk-link" id="gk-errors-only" type="button">Errors only</button></div>
-            <div class="gk-list" id="gk-probs"></div>
-          </div>
-        </aside>
-        <div class="gk-centre">
-          <div class="gk-tabs" id="gk-tabs"></div>
-          <div class="gk-ed">
-            <div class="gk-scroll" id="gk-scroll">
-              <div class="gk-inner">
-                <div class="gk-gutter" id="gk-gutter"></div>
-                <div class="gk-code">
-                  <pre class="gk-hl" id="gk-hl"></pre>
-                  <textarea class="gk-src" id="gk-src" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Editor"></textarea>
+    <div class="pad"><div class="in screen">
+      <div class="gk editor-shell" id="editor-window" role="application" aria-label="geckon's window, drawn in the browser">
+        <div class="gk-title"><span class="gk-lights" aria-hidden="true"><i></i><i></i><i></i></span><span id="gk-wtitle">README.md — tour — geckon</span></div>
+        <div class="gk-body">
+          <aside class="gk-side" id="gk-side" aria-label="Side bar">
+            <div class="gk-pane" data-pane="files">
+              <div class="gk-head"><span>tour</span></div>
+              <div class="gk-rows" id="gk-rows"></div>
+            </div>
+            <div class="gk-pane" data-pane="tests" hidden>
+              <div class="gk-head"><span id="gk-th">Not run yet</span><button class="gk-link" id="gk-run" type="button">Run</button></div>
+              <div class="gk-list" id="gk-tests"></div>
+            </div>
+            <div class="gk-pane" data-pane="problems" hidden>
+              <div class="gk-head"><span id="gk-ph">No problems</span><button class="gk-link" id="gk-errors-only" type="button">Errors only</button></div>
+              <div class="gk-list" id="gk-probs"></div>
+            </div>
+          </aside>
+          <div class="gk-centre">
+            <div class="gk-tabs" id="gk-tabs"></div>
+            <div class="gk-ed">
+              <div class="gk-scroll" id="gk-scroll">
+                <div class="gk-inner">
+                  <div class="gk-gutter" id="gk-gutter"></div>
+                  <div class="gk-code">
+                    <pre class="gk-hl" id="gk-hl"></pre>
+                    <textarea class="gk-src" id="gk-src" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Editor"></textarea>
+                  </div>
                 </div>
               </div>
+              <div class="gk-start" id="gk-start" hidden>
+                <h3>No file is open</h3>
+                <p>Pick a file in the list, or:</p>
+                <div class="gk-tip"><span>Go to File</span><b>⌘P</b></div>
+                <div class="gk-tip"><span>Find in Files</span><b>⇧⌘F</b></div>
+                <div class="gk-tip"><span>Toggle AI Panel</span><b>⌘L</b></div>
+                <div class="gk-tip"><span>Show Source Control</span><b>⌃⇧G</b></div>
+                <div class="gk-tip"><span>Toggle Terminal</span><b>⌃`</b></div>
+                <div class="gk-tip"><span>Open Settings</span><b>⌘,</b></div>
+                <div class="gk-tip"><span>Every command, by name</span><b>⇧⌘P</b></div>
+              </div>
             </div>
-            <div class="gk-start" id="gk-start" hidden>
-              <h3>No file is open</h3>
-              <p>Pick a file in the list, or:</p>
-              <div class="gk-tip"><span>Go to File</span><b>⌘P</b></div>
-              <div class="gk-tip"><span>Find in Files</span><b>⇧⌘F</b></div>
-              <div class="gk-tip"><span>Toggle AI Panel</span><b>⌘L</b></div>
-              <div class="gk-tip"><span>Show Source Control</span><b>⌃⇧G</b></div>
-              <div class="gk-tip"><span>Toggle Terminal</span><b>⌃`</b></div>
-              <div class="gk-tip"><span>Open Settings</span><b>⌘,</b></div>
-              <div class="gk-tip"><span>Every command, by name</span><b>⇧⌘P</b></div>
-            </div>
+            <div class="gk-term" id="gk-term" hidden></div>
           </div>
-          <div class="gk-term" id="gk-term" hidden></div>
+          <aside class="gk-ai" id="gk-ai" aria-label="AI panel">
+            <div class="gk-head"><span>AI  ·  claude-opus-5-5</span><span class="gk-links"><button class="gk-dl" id="gk-key" type="button">API key</button><button class="gk-dl" id="gk-newchat" type="button">New chat</button></span></div>
+            <div class="gk-msgs" id="gk-msgs"></div>
+            <div class="gk-foot">
+              <div class="gk-working" id="gk-working" hidden><span id="gk-working-text">Working…</span><button class="gk-dl" id="gk-stop" type="button">Stop</button></div>
+              <textarea class="gk-ask" id="gk-ask" placeholder="Ask about this file, or ask for a change…" aria-label="Message the assistant"></textarea>
+            </div>
+          </aside>
         </div>
-        <aside class="gk-ai" id="gk-ai" aria-label="AI panel">
-          <div class="gk-head"><span>AI  ·  claude-opus-5-5</span><span class="gk-links"><button class="gk-dl" id="gk-key" type="button">API key</button><button class="gk-dl" id="gk-newchat" type="button">New chat</button></span></div>
-          <div class="gk-msgs" id="gk-msgs"></div>
-          <div class="gk-foot">
-            <div class="gk-working" id="gk-working" hidden><span id="gk-working-text">Working…</span><button class="gk-dl" id="gk-stop" type="button">Stop</button></div>
-            <textarea class="gk-ask" id="gk-ask" placeholder="Ask about this file, or ask for a change…" aria-label="Message the assistant"></textarea>
+        <footer class="gk-status">
+          <div class="gk-grp">
+            <button class="gk-sw" id="gk-sw-files" type="button">Files</button>
+            <span class="gk-branch" id="gk-branch">⎇ main</span>
+            <span class="gk-path" id="gk-path"></span>
           </div>
-        </aside>
+          <div class="gk-grp">
+            <span class="gk-narrow-hide" id="gk-pos"></span>
+            <button class="gk-sw gk-narrow-hide" id="gk-sw-problems" type="button">Problems</button>
+            <button class="gk-sw" id="gk-sw-tests" type="button">Tests</button>
+            <button class="gk-sw gk-narrow-hide" id="gk-sw-debug" type="button">Debug</button>
+            <button class="gk-sw" id="gk-sw-term" type="button">Terminal</button>
+            <button class="gk-sw" id="gk-sw-ai" type="button">AI</button>
+          </div>
+        </footer>
+        <div class="gk-toast" id="gk-toast" role="status"></div>
       </div>
-      <footer class="gk-status">
-        <div class="gk-grp">
-          <button class="gk-sw" id="gk-sw-files" type="button">Files</button>
-          <span class="gk-branch" id="gk-branch">⎇ main</span>
-          <span class="gk-path" id="gk-path"></span>
-        </div>
-        <div class="gk-grp">
-          <span class="gk-narrow-hide" id="gk-pos"></span>
-          <button class="gk-sw gk-narrow-hide" id="gk-sw-problems" type="button">Problems</button>
-          <button class="gk-sw" id="gk-sw-tests" type="button">Tests</button>
-          <button class="gk-sw gk-narrow-hide" id="gk-sw-debug" type="button">Debug</button>
-          <button class="gk-sw" id="gk-sw-term" type="button">Terminal</button>
-          <button class="gk-sw" id="gk-sw-ai" type="button">AI</button>
-        </div>
-      </footer>
-      <div class="gk-toast" id="gk-toast" role="status"></div>
-    </div>
-      <p class="under">This is geckon’s window, running in your browser: the files open and the editor is real. Try <button type="button" id="hint-palette">⇧⌘P</button>, or ask the assistant to fix the bug in src/auth.rs. Here it plays a script and calls no model.</p>
-    </div>
+    </div></div>
+  </div>
 
+  <div class="pad"><div class="in">
+    <p class="note">This is geckon’s window, running in your browser. Open any file, press <button type="button" data-palette>⇧⌘P</button>, or ask the assistant to fix the bug in src/auth.rs. Here it plays a script and calls no model.</p>
+  </div></div>
+
+  <div class="pad"><div class="in">
     <section id="features">
-      <div class="wrap">
-        <div class="text">
-          <h2>What it does</h2>
-        </div>
-        <dl class="text">
-          <div><dt>The assistant</dt><dd>A chat beside the code (<span class="k">⌘L</span>), with your own API key for Claude, kept in the Keychain. It reads, edits and creates files, runs a command once you allow it, drives the debugger and runs the tests. <a href="#editor-window" data-open-file="docs/assistant.md">docs/assistant.md</a></dd></div>
-          <div><dt>Review</dt><dd>Commands wait for Allow or Deny. You go through its changes one by one (<span class="k">⇧⌘R</span>) and keep or undo each, or go back to before any message.</dd></div>
-          <div><dt>Editing</dt><dd>Multiple cursors, folding, soft wrap, sticky scroll, two panes side by side, snippets and 32 themes. <span class="k">⌘K</span> edits a selection from a sentence. <a href="#editor-window" data-open-file="docs/editor.md">docs/editor.md</a></dd></div>
-          <div><dt>Languages</dt><dd>Tree-sitter colours for 14 languages. Language servers for Rust, Go, C/C++, Python and TypeScript: completion, rename, references, quick fixes and a problems list.</dd></div>
-          <div><dt>Debugger</dt><dd>LLDB through DAP: breakpoints with conditions and hit counts, stepping, variables, run to cursor.</dd></div>
-          <div><dt>Tests</dt><dd>Cargo, Go, pytest, Jest and node --test (<span class="k">⇧⌘T</span>); a failure links to its line.</dd></div>
-          <div><dt>Git</dt><dd>Built in. Commit single changes, side-by-side diff, blame, a graph of every branch, conflicts change by change, interactive rebase and stash. <a href="#editor-window" data-open-file="docs/git.md">docs/git.md</a></dd></div>
-          <div><dt>Terminal</dt><dd>Under the code (<span class="k">⌃`</span>).</dd></div>
-        </dl>
+      <h2>What it does, and the key for it</h2>
+      <p class="lead">Every key here works in the window above, as it does in geckon.</p>
+      <div class="keys">
+        <div class="row"><div class="caps"><kbd>⌘</kbd><kbd>L</kbd></div><div><h3>The assistant</h3><p>Reads, edits and creates files, runs a command once you allow it, drives the debugger and runs the tests. Models of Anthropic, OpenAI or DeepSeek, with your own key in the Keychain. <a href="#editor-window" data-open-file="docs/assistant.md">docs/assistant.md</a></p></div></div>
+        <div class="row"><div class="caps"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>R</kbd></div><div><h3>Review its changes</h3><p>Go through what it changed one change at a time and keep or undo each. Checkpoints take you back to before any message.</p></div></div>
+        <div class="row"><div class="caps"><kbd>⌘</kbd><kbd>K</kbd></div><div><h3>Edit from a sentence</h3><p>Select code and say what to change. Multiple cursors, folding, sticky scroll, two panes, snippets and 32 themes. <a href="#editor-window" data-open-file="docs/editor.md">docs/editor.md</a></p></div></div>
+        <div class="row"><div class="caps"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>M</kbd></div><div><h3>Problems</h3><p>Language servers for Rust, Go, C/C++, Python and TypeScript: completion, rename, references, quick fixes. Tree-sitter colours for 14 languages.</p></div></div>
+        <div class="row"><div class="caps"><kbd>F5</kbd></div><div><h3>Debugger</h3><p>LLDB through DAP: breakpoints with conditions and hit counts, stepping, variables, run to cursor.</p></div></div>
+        <div class="row"><div class="caps"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>T</kbd></div><div><h3>Tests</h3><p>Cargo, Go, pytest, Jest and node --test. A failure links to its line.</p></div></div>
+        <div class="row"><div class="caps"><kbd>⌃</kbd><kbd>⇧</kbd><kbd>G</kbd></div><div><h3>Git, built in</h3><p>Commit single changes, side-by-side diff, blame, a graph of every branch, conflicts change by change, interactive rebase. <a href="#editor-window" data-open-file="docs/git.md">docs/git.md</a></p></div></div>
+        <div class="row"><div class="caps"><kbd>⌃</kbd><kbd>`</kbd></div><div><h3>Terminal</h3><p>Under the code. In the window above, try <code>cargo test</code>.</p></div></div>
       </div>
     </section>
+  </div></div>
 
+  <div class="band pad"><div class="in">
     <section id="roadmap">
-      <div class="wrap">
-        <div class="text">
-          <h2>Roadmap</h2>
-          <div class="plan"><div class="ln"><span class="x">[x]</span> editor, languages, terminal, settings</div><div class="ln"><span class="x">[x]</span> the assistant: tools, review, checkpoints, inline edit</div><div class="ln"><span class="x">[x]</span> the assistant with the debugger, the tests and measurements</div><div class="ln"><span class="x">[x]</span> git, the branch graph, interactive rebase</div><div class="ln"><span class="x">[x]</span> themes and snippets</div><div class="ln"><span class="o">[ ]</span> a trial of the assistant with a real model <span class="n">next</span></div><div class="ln"><span class="o">[ ]</span> signing and notarisation, then updates and a download <span class="n">next</span></div><div class="c note">Left out on purpose: vim mode, extensions, collaboration, remote development. Vim mode is the first to reconsider.</div></div>
-          <p style="margin-top:16px;color:var(--soft)">The full plan is <a href="https://github.com/bervinov/geckon-ide/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">ROADMAP.md</a> in the repository.</p>
-        </div>
+      <h2>What is done, and what comes next</h2>
+      <div class="cols">
+        <div class="done"><h3>Done</h3><ul>
+          <li>Editor, languages, terminal, settings</li>
+          <li>The assistant: tools, review, checkpoints, inline edit</li>
+          <li>The assistant with the debugger, the tests and measurements</li>
+          <li>Models of Anthropic, OpenAI and DeepSeek</li>
+          <li>Git, the branch graph, interactive rebase</li>
+          <li>Themes and snippets</li>
+        </ul></div>
+        <div class="next"><h3>Next</h3><ul>
+          <li>Signing and notarisation</li>
+          <li>Updates and a download</li>
+        </ul></div>
+        <div class="out"><h3>Left out on purpose</h3><ul>
+          <li>Vim mode, the first to reconsider</li>
+          <li>Extensions</li>
+          <li>Collaboration</li>
+          <li>Remote development</li>
+        </ul></div>
       </div>
     </section>
+  </div></div>
 
-    <section id="download">
-      <div class="wrap">
-        <div class="text">
-          <h2>Download</h2>
-          <p style="margin:0;color:var(--soft)">Not yet. A download comes once there is a signed build. Until then, watch <a href="https://github.com/bervinov/geckon-ide" target="_blank" rel="noopener noreferrer">the repository</a>, or <a href="https://github.com/bervinov/geckon-ide/issues" target="_blank" rel="noopener noreferrer">open an issue</a>.</p>
-        </div>
+  <div class="pad"><div class="in">
+    <section id="build" class="build">
+      <div>
+        <h2>Build it yourself</h2>
+        <p>There is no download yet: that comes with signing and notarisation. Until then geckon builds from source. It needs macOS, Xcode (GPUI compiles its Metal shaders with it) and a Rust toolchain.</p>
+        <a class="btn dark" href="https://github.com/bervinov/geckon-ide" target="_blank" rel="noopener noreferrer">github.com/bervinov/geckon-ide</a>
+      </div>
+      <div class="term" role="img" aria-label="Terminal with the build commands">
+        <div class="bar"><i></i><i></i><i></i></div>
+<pre><span class="p">%</span> git clone https://github.com/bervinov/geckon-ide
+<span class="p">%</span> cd geckon-ide
+<span class="p">%</span> scripts/bundle.sh
+<span class="c"># dist/Geckon Code.app: open it, or drag it to /Applications</span>
+
+<span class="c"># or run it from the source tree</span>
+<span class="p">%</span> cargo run --release</pre>
       </div>
     </section>
-  </main>
+  </div></div>
 
-  <footer>
-    <div class="wrap">
-      <span>© 2026 Vadim Bervinov</span>
-      <a href="https://github.com/bervinov/geckon-ide/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+  <footer class="pad"><div class="in">
+    <span class="paw" aria-hidden="true"></span><b>geckon</b>
+    <span>© 2026 Vadim Bervinov</span>
+    <nav aria-label="Footer">
       <a href="https://github.com/bervinov/geckon-ide" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </div>
-  </footer>
+      <a href="https://github.com/bervinov/geckon-ide/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+      <a href="https://github.com/bervinov/geckon-ide/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+    </nav>
+  </div></footer>
 
   <script src="docs.js"></script>
   <script src="app.js"></script>
   <script>
-    (function () {
-      'use strict';
+    {
       document.querySelectorAll('[data-open-file]').forEach(function (link) {
         link.addEventListener('click', function () {
           if (window.geckon) window.geckon.open(link.getAttribute('data-open-file'));
         });
       });
-      var hint = document.getElementById('hint-palette');
-      if (hint) hint.addEventListener('click', function () { if (window.geckon) window.geckon.palette(); });
-    })();
+      document.querySelectorAll('[data-palette]').forEach(function (b) {
+        b.addEventListener('click', function () { if (window.geckon) window.geckon.palette(); });
+      });
+    }
   </script>
 </body>
 </html>

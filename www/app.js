@@ -984,7 +984,7 @@ function resetChat() {
   S.script = "idle";
   working(null);
   msgs.innerHTML = "";
-  addMsg("On this page the assistant plays one script and calls no model. In geckon it is Claude, with your own API key: it reads, edits and runs what you allow, and checks its work.", "gk-notice");
+  addMsg("On this page the assistant plays one script and calls no model. In geckon it is a real model of Anthropic, OpenAI or DeepSeek, with your own key: it reads, edits and runs what you allow, and checks its work.", "gk-notice");
   addMsg(`<button class="gk-suggest" type="button">${esc(TASK)}</button>`).querySelector("button").onclick = () => startScript(TASK);
 }
 $("gk-newchat").onclick = resetChat;

@@ -32,8 +32,9 @@ no model.
 `,
   "docs/assistant.md": `# The assistant
 
-A chat panel beside the code (⌘L). It works with your own API key
-for Claude, kept in the macOS Keychain.
+A chat panel beside the code (⌘L). It talks to the models of
+Anthropic, OpenAI or DeepSeek, with a key of your own for each,
+kept in the macOS Keychain.
 
 ## What it can do
 
@@ -132,9 +133,10 @@ Done:
 - the assistant with the debugger, the tests and measurements
 - git, the branch graph, interactive rebase
 - themes and snippets
+- the models of Anthropic, OpenAI and DeepSeek
+- a trial of the assistant with a real model (DeepSeek's)
 
 Next:
-- a trial of the assistant with a real model
 - signing and notarisation, then updates and a download
 
 Left out on purpose: vim mode, extensions, collaboration,
