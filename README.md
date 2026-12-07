@@ -10,13 +10,21 @@ sets the Worker's name and binds it to the `ide.geckon.io` domain.
 
 ## The home page is the editor
 
-`www/index.html` is a geckon window you can click around in: the files in
-its tree (README.md, features, assistant, editor, git, ROADMAP.md and the
-rest) say what geckon is, and it has a terminal, a command palette and an
-assistant panel. It calls no model and no server, and says so on the page.
-Its roadmap follows `ROADMAP.md` in the geckon repository. The old demo at
-`/try` is gone; `www/_redirects` sends it to the home page.
+The window on the home page is geckon's own, drawn in HTML from its code:
+the geckon Dark colours of `theme.rs`, the side bar (260 px), AI panel
+(420 px), tabs, status bar and terminal of `workspace.rs`, the tests and
+problems panels, the assistant's cards and the pickers. When geckon's
+window changes, this one should too.
 
+- `www/index.html`: the page around the window, and the window's markup
+  and CSS (the `.gk` rules).
+- `www/docs.js`: the files about geckon in the window's tree (README.md,
+  docs/, ROADMAP.md, LICENSE). They claim only what geckon's code does.
+- `www/app.js`: the window at work: a real editor, a simulated terminal
+  and test run, and an assistant that plays one script on the small Rust
+  project in src/ and tests/. It calls no model and no server, and says so.
+
+The old demo at `/try` is gone; `www/_redirects` sends it to the home page.
 ## Preview
 
 Open `www/index.html` in a browser, or serve the folder:

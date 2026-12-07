@@ -309,700 +309,184 @@
       transform: translateY(0);
     }
 
-    /* ==================== EDITOR WINDOW ==================== */
-    .editor-shell {
-      margin-top: 62px;
-      width: 100%;
-      min-height: 642px;
-      background-color: var(--bg-editor);
-      border: 1px solid var(--border-window);
-      border-radius: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
-    /* Title bar */
-    .editor-titlebar {
-      height: 36px;
-      background-color: var(--bg-bar);
-      border-bottom: 1px solid var(--rule-titlebar);
-      padding: 0 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--ink-editor);
-      flex-shrink: 0;
-      user-select: none;
-    }
-
-    .titlebar-left, .titlebar-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 120px;
-    }
-
-    .titlebar-right {
-      justify-content: flex-end;
-    }
-
-    .titlebar-icon-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-      border-radius: 5px;
-      color: var(--ink-editor);
-      transition: background-color 120ms ease, color 120ms ease;
-    }
-
-    .titlebar-icon-btn:hover {
-      background-color: #2a2c30;
-    }
-
-    .titlebar-icon-btn.git-tint {
-      color: var(--accent-red);
-    }
-
-    .titlebar-icon-btn.is-active {
-      background-color: #2c2e33;
-      color: var(--accent-blue);
-    }
-
-    .titlebar-center {
-      white-space: nowrap;
-      font-size: 13px;
-      color: var(--ink-editor);
-      letter-spacing: -0.2px;
-    }
-
-    /* Editor Workspace */
-    .editor-workspace {
-      display: flex;
-      flex: 1;
-      min-height: 580px;
-      position: relative;
-    }
-
-    /* Sidebar */
-    .editor-sidebar {
-      width: 275px;
-      flex-shrink: 0;
-      background-color: var(--bg-sidebar);
-      padding: 12px 14px;
-      border-right: 1px solid #26272b;
-      position: relative;
-      user-select: none;
-    }
-
-    .sidebar-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      position: relative;
-    }
-
-    .sidebar-slider {
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 38px;
-      background-color: var(--row-active-bg);
-      border: 1px solid var(--row-active-border);
-      border-radius: 6px;
-      pointer-events: none;
-      transition: transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
-      z-index: 0;
-    }
-
-    .file-row {
-      position: relative;
-      z-index: 1;
-      height: 38px;
-      padding: 8px 10px;
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-      text-align: left;
-      transition: background-color 120ms ease;
-    }
-
-    .file-row:hover:not(.is-active) {
-      background-color: var(--row-hover);
-    }
-
-    .file-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 22px;
-      height: 22px;
-      border-radius: 4px;
-      padding: 2px 5px;
-      font-size: 12px;
-      flex-shrink: 0;
-    }
-
-    .badge-neutral { background-color: var(--badge-neutral-bg); color: var(--ink-editor); }
-    .badge-green   { background-color: var(--badge-green-bg);   color: var(--badge-green-fg); }
-    .badge-blue    { background-color: var(--badge-blue-bg);    color: var(--badge-blue-fg); }
-    .badge-amber   { background-color: var(--badge-amber-bg);   color: var(--badge-amber-fg); }
-    .badge-pink    { background-color: var(--badge-pink-bg);    color: var(--badge-pink-fg); }
-    .badge-yellow  { background-color: var(--badge-yellow-bg);  color: var(--badge-yellow-fg); }
-
-    .file-name {
-      font-family: var(--font-sans);
-      font-size: 14px;
-      line-height: 20px;
-      font-weight: 400;
-      color: var(--ink-editor);
-      transition: color 150ms ease;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .file-row.is-active .file-name {
-      color: var(--accent-blue);
-    }
-
-    .file-row-chevron {
-      margin-left: auto;
-      color: var(--ink-dim);
-      display: inline-flex;
-    }
-
-    /* Main Area */
-    .editor-main {
-      flex: 1;
-      min-width: 0;
-      background-color: var(--bg-editor);
+    /* ==================== GECKON WINDOW ====================
+       Drawn from geckon's own code: theme.rs (geckon Dark), workspace.rs
+       (side bar 260, AI panel 420, terminal 260, status bar 24, tabs 32),
+       file_tree.rs, tests_panel.rs, problems_panel.rs, ai_panel.rs,
+       picker.rs and editor.rs (Menlo 13 on 20 px lines). */
+    .gk {
+      --gk-bg: #1e1f22; --gk-panel: #1a1b1e; --gk-bar: #17181a; --gk-popup: #232428;
+      --gk-popup-border: #3a3d44; --gk-border: #2c2e33; --gk-input: #26282d; --gk-hover: #26282d;
+      --gk-sel: #2c313a; --gk-cur: #26282d; --gk-bubble: #2c313a; --gk-block: #131416;
+      --gk-text: #d7dae0; --gk-soft: #abb2bf; --gk-dim: #7f848e; --gk-status: #9da5b4;
+      --gk-ln: #5c6370; --gk-accent: #61afef; --gk-err: #e06c75; --gk-warn: #e5c07b; --gk-added: #98c379;
+      --gk-mono: Menlo, "SF Mono", ui-monospace, "JetBrains Mono", monospace;
+      --gk-ui: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
       position: relative;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 24px 96px 24px 96px;
-      overflow: hidden;
-    }
-
-    .theme-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 24px;
-      z-index: 1;
-    }
-
-    .theme-swatch {
-      width: 93px;
-      height: 26px;
-      background-color: var(--swatch-bg);
-      border: 1px solid var(--row-active-border);
-      border-radius: 5px;
-      flex-shrink: 0;
-    }
-
-    .theme-label {
-      font-family: var(--font-sans);
-      font-size: 12px;
-      line-height: 16px;
-      color: var(--ink-dim);
-    }
-
-    .file-content-wrap {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      max-width: 390px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      line-height: 22px;
-      color: var(--ink-editor);
-      transition: opacity 200ms ease;
-      z-index: 1;
-      overflow-y: auto;
-      scrollbar-width: thin;
-      scrollbar-color: #3a3c40 transparent;
-    }
-
-    .file-content-wrap.is-wide {
-      max-width: 100%;
-      justify-content: flex-start;
-    }
-
-    .file-content-wrap.is-fading {
-      opacity: 0;
-    }
-
-    .code-comment { color: var(--syn-comment); }
-    .code-keyword { color: var(--syn-keyword); }
-    .code-builtin { color: var(--syn-builtin); }
-    .code-type    { color: var(--syn-type); }
-    .code-fn      { color: var(--syn-fn); }
-    .code-str     { color: var(--syn-str); }
-    .code-mit     { color: var(--accent-mit); }
-
-    .md-h1 {
-      margin: 14px 0 10px 0;
-      font-size: 13px;
-      line-height: 22px;
-      font-weight: 700;
-      color: var(--ink-editor);
-    }
-
-    .md-p {
-      margin: 0 0 16px 0;
-    }
-
-    .md-p:last-child {
-      margin-bottom: 0;
-    }
-
-    .md-list {
-      margin: 0 0 14px 0;
-      padding-left: 0;
-      list-style: none;
-    }
-
-    .md-list li {
-      margin-bottom: 4px;
-    }
-
-    /* Assistant Panel */
-    .assistant-panel {
-      position: absolute;
-      right: 34px;
-      bottom: 24px;
-      width: 323px;
-      height: 459px;
-      background-color: var(--ai-bg);
-      border: 1px solid var(--ai-border);
-      border-radius: 8px;
-      display: flex;
-      flex-direction: column;
-      z-index: 5;
-      overflow: hidden;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-      transform-origin: top center;
-      transition: opacity 200ms ease, transform 220ms ease;
-    }
-
-    .assistant-panel.is-hidden {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(10px) scale(0.98);
-    }
-
-    .assistant-header {
-      height: 36px;
-      padding: 0 12px;
-      border-bottom: 1px solid var(--ai-header-rule);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .ai-badge {
-      background-color: var(--accent-ai);
-      color: var(--ink-white);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      line-height: 16px;
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-weight: 700;
-    }
-
-    .ai-title {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--ink-editor);
-    }
-
-    .ai-header-action {
-      margin-left: auto;
-      color: var(--ink-dim);
-      display: inline-flex;
-      padding: 4px;
-      border-radius: 4px;
-    }
-
-    .ai-header-action:hover {
-      color: var(--ink-editor);
-      background-color: #2a2b30;
-    }
-
-    .assistant-messages {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      font-family: var(--font-sans);
-      font-size: 13px;
-      line-height: 21px;
-      color: var(--ink-editor);
-      scrollbar-width: thin;
-      scrollbar-color: #333438 transparent;
-    }
-
-    .ai-msg {
-      background-color: var(--ai-msg-bg);
-      border: 1px solid var(--ai-msg-border);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-
-    .ai-msg-user {
-      align-self: flex-end;
-      background-color: var(--ai-bubble-bg);
-      border: 1px solid var(--ai-msg-border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      max-width: 88%;
-    }
-
-    .ai-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 8px 0;
-    }
-
-    .ai-chips:first-child {
-      margin-top: 0;
-    }
-
-    .ai-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      line-height: 16px;
-      padding: 3px 7px;
-      border-radius: 4px;
-      background-color: rgba(106, 109, 230, 0.16);
-      color: #c5c8ff;
-      border: 1px solid rgba(106, 109, 230, 0.35);
-    }
-
-    .ai-chip .chip-sparkle {
-      color: var(--accent-chip);
-      display: inline-flex;
-    }
-
-    .ai-chip .chip-git {
-      color: var(--accent-red);
-      display: inline-flex;
-    }
-
-    .assistant-composer {
-      margin: 0 10px 10px 10px;
-      height: 70px;
-      background-color: var(--ai-composer-bg);
-      border: 1px solid var(--ai-composer-border);
+      /* Wider than the text column, as wide as a window on a laptop. */
+      width: min(1280px, calc(100vw - 48px));
+      margin-left: calc(50% - min(640px, 50vw - 24px));
+      height: 680px;
+      background: var(--gk-bg);
+      border: 1px solid #3a3d44;
       border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .composer-attach {
-      color: var(--ai-placeholder);
-      display: inline-flex;
-      flex-shrink: 0;
-    }
-
-    .composer-input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      line-height: 18px;
-      color: var(--ink-editor);
-      min-width: 0;
-    }
-
-    .composer-input::placeholder {
-      color: var(--ai-placeholder);
-    }
-
-    .composer-send {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background-color: var(--ai-send-bg);
-      color: var(--ai-send-fg);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: background-color 120ms ease;
-    }
-
-    .composer-send:hover {
-      background-color: #454850;
-    }
-
-    /* Terminal Drawer */
-    .terminal-drawer {
-      display: none;
-      flex-direction: column;
-      height: 210px;
-      background-color: var(--term-bg);
-      border-top: 1px solid var(--term-border);
-      border-radius: 6px 6px 0 0;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      line-height: 23px;
-      z-index: 8;
-      flex-shrink: 0;
-    }
-
-    .terminal-drawer.is-open {
-      display: flex;
-    }
-
-    .terminal-header {
-      height: 32px;
-      padding: 0 12px;
-      border-bottom: 1px solid var(--term-title-rule);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      user-select: none;
-    }
-
-    .terminal-tabs {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .terminal-tab {
-      background-color: var(--term-active-tab);
-      color: var(--ink-editor);
-      font-size: 12px;
-      padding: 2px 10px;
-      border-radius: 4px;
-      border-bottom: 1px solid var(--term-tab-rule);
-    }
-
-    .terminal-plus {
-      background-color: var(--term-plus);
-      color: var(--ink-editor);
-      width: 22px;
-      height: 22px;
-      border-radius: 4px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-    }
-
-    .terminal-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--ink-dim);
-    }
-
-    .terminal-actions button:hover {
-      color: var(--ink-editor);
-    }
-
-    .terminal-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 10px 14px;
-      color: var(--term-output);
-      scrollbar-width: thin;
-      scrollbar-color: #3a3b40 transparent;
-    }
-
-    .term-line {
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .term-cmd {
-      color: var(--term-history);
-    }
-
-    .term-input-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 2px;
-    }
-
-    .term-prompt-label {
-      color: var(--git-branch);
-      flex-shrink: 0;
-    }
-
-    .term-input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      line-height: 23px;
-      color: var(--ink-white);
-      caret-color: var(--term-cursor);
-    }
-
-    /* Status bar */
-    .editor-statusbar {
-      height: 26px;
-      background-color: var(--bg-bar);
-      border-top: 1px solid var(--rule-statusbar);
-      padding: 0 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--ink-dim);
-      flex-shrink: 0;
-      user-select: none;
-    }
-
-    .statusbar-left, .statusbar-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .status-paw {
-      display: inline-flex;
-      align-items: center;
-      height: 20px;
-    }
-
-    .status-branch {
-      color: var(--git-branch);
-      font-size: 13px;
-    }
-
-    .status-icon-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      color: var(--ink-dim);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      padding: 2px 4px;
-      border-radius: 3px;
-      transition: color 120ms ease, background-color 120ms ease;
-    }
-
-    .status-icon-btn:hover {
-      color: var(--ink-editor);
-      background-color: #25262a;
-    }
-
-    .status-icon-btn.is-active {
-      color: var(--accent-blue);
-    }
-
-    /* Command Palette Modal */
-    .palette-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(8, 8, 9, 0.65);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: flex-start;
-      justify-content: center;
-      padding-top: 120px;
-      z-index: 100;
-    }
-
-    .palette-backdrop.is-open {
-      display: flex;
-    }
-
-    .palette-box {
-      width: 100%;
-      max-width: 520px;
-      margin: 0 16px;
-      background-color: #1c1c1f;
-      border: 1px solid var(--border-window);
-      border-radius: 12px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
       overflow: hidden;
-    }
-
-    .palette-input-wrap {
-      display: flex;
-      align-items: center;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--ai-header-rule);
-      gap: 10px;
-    }
-
-    .palette-input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--ink-white);
-    }
-
-    .palette-input::placeholder {
-      color: var(--ink-dim);
-    }
-
-    .palette-list {
-      max-height: 280px;
-      overflow-y: auto;
-      padding: 6px;
-    }
-
-    .palette-item {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 12px;
-      border-radius: 6px;
-      font-size: 13px;
-      color: var(--ink-editor);
+      color: var(--gk-text);
+      font: 13px/1.4 var(--gk-ui);
       text-align: left;
+      letter-spacing: 0;
     }
+    .gk button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: inherit; }
+    .gk [hidden] { display: none !important; }
 
-    .palette-item:hover, .palette-item.is-selected {
-      background-color: var(--row-active-bg);
-      color: var(--ink-white);
+    /* The macOS title bar: the system's, with the window's title. */
+    .gk-title { height: 28px; flex: none; position: relative; display: flex; align-items: center; justify-content: center; background: #2b2c30; border-bottom: 1px solid #111214; color: #c9ccd3; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; padding: 0 80px; }
+    .gk-title span#gk-wtitle { overflow: hidden; text-overflow: ellipsis; }
+    .gk-lights { position: absolute; left: 12px; top: 8px; display: flex; gap: 8px; }
+    .gk-lights i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+    .gk-lights i:nth-child(1) { background: #ff5f57; }
+    .gk-lights i:nth-child(2) { background: #febc2e; }
+    .gk-lights i:nth-child(3) { background: #28c840; }
+
+    .gk-body { flex: 1; min-height: 0; display: flex; position: relative; }
+    .gk-centre { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+    /* Side bar: files, tests or problems. */
+    .gk-side { width: 260px; flex: none; background: var(--gk-panel); border-right: 1px solid var(--gk-border); display: flex; flex-direction: column; font-size: 12px; color: var(--gk-soft); }
+    .gk-pane { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .gk-head { height: 32px; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; border-bottom: 1px solid var(--gk-border); color: var(--gk-dim); font-size: 12px; white-space: nowrap; }
+    .gk-head > span:first-child { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .gk-head .pass { color: var(--gk-added); }
+    .gk-head .fail { color: var(--gk-err); }
+    .gk-link { color: var(--gk-accent); flex: none; }
+    .gk-link:hover { color: var(--gk-text); }
+    .gk-links { display: flex; gap: 12px; flex: none; }
+    .gk-dl { color: var(--gk-dim); font-size: 11px; }
+    .gk-dl:hover { color: var(--gk-accent); }
+    .gk-rows { flex: 1; overflow: auto; }
+    .gk-row { height: 22px; width: 100%; display: flex; align-items: center; padding-right: 8px; white-space: nowrap; overflow: hidden; }
+    .gk-row:hover { background: var(--gk-hover) !important; }
+    .gk-row.sel { background: var(--gk-sel); }
+    .gk-row .a { width: 14px; flex: none; color: var(--gk-dim); font-size: 10px; }
+    .gk-row.mod { color: var(--gk-warn); }
+    .gk-list { flex: 1; overflow: auto; }
+    .gk-note { padding: 12px; color: var(--gk-dim); line-height: 1.5; }
+    .gk-tr { min-height: 22px; display: flex; align-items: center; gap: 8px; padding: 0 12px; color: var(--gk-text); white-space: nowrap; cursor: pointer; }
+    .gk-tr:hover { background: var(--gk-hover); }
+    .gk-tr .x { width: 10px; flex: none; color: var(--gk-err); }
+    .gk-tr .w { color: var(--gk-warn); }
+    .gk-tr .n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .gk-tr .at { color: var(--gk-dim); flex: none; }
+    .gk-out { padding: 0 12px 0 30px; color: var(--gk-dim); white-space: pre-wrap; font: 11px/16px var(--gk-mono); }
+
+    /* Tabs. */
+    .gk-tabs { height: 32px; flex: none; display: flex; background: var(--gk-bar); border-bottom: 1px solid var(--gk-border); font-size: 12px; overflow-x: auto; scrollbar-width: none; }
+    .gk-tabs::-webkit-scrollbar { display: none; }
+    .gk-tab { display: flex; align-items: center; gap: 8px; padding: 0 8px 0 12px; border-right: 1px solid var(--gk-border); color: var(--gk-dim); white-space: nowrap; cursor: pointer; flex: none; }
+    .gk-tab.on { background: var(--gk-bg); color: var(--gk-text); }
+    .gk-tab .x { width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; border-radius: 2px; }
+    .gk-tab .x:hover { background: var(--gk-hover); }
+
+    /* Editor. */
+    .gk-ed { flex: 1; min-height: 0; position: relative; background: var(--gk-bg); }
+    .gk-scroll { position: absolute; inset: 0; overflow: auto; }
+    .gk-inner { display: flex; min-width: 100%; min-height: 100%; padding-bottom: 200px; font: 13px/20px var(--gk-mono); }
+    .gk-gutter { position: sticky; left: 0; z-index: 2; flex: none; width: 5ch; padding-right: 1ch; text-align: right; color: var(--gk-ln); background: var(--gk-bg); user-select: none; }
+    .gk-gutter div { height: 20px; }
+    .gk-gutter .cur { color: var(--gk-soft); background: var(--gk-cur); }
+    .gk-code { position: relative; flex: 1; min-width: 0; }
+    .gk-hl { margin: 0; font: inherit; white-space: pre; color: var(--gk-text); }
+    .gk-hl .l { height: 20px; padding-right: 40px; }
+    .gk-hl .l.cur { background: var(--gk-cur); }
+    .gk-hl .l.ai { background: #3fb95026; }
+    .gk-hl .l.flash { background: #e5c07b33; }
+    .gk-src { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0 40px 0 0; border: 0; outline: 0; resize: none; overflow: hidden; background: transparent; color: transparent; caret-color: #61afef; font: inherit; white-space: pre; tab-size: 4; z-index: 1; }
+    .gk-src::selection { background: #3d6fb480; color: transparent; }
+    .gk .k { color: #c678dd; } .gk .f { color: #61afef; } .gk .t { color: #e5c07b; } .gk .s { color: #98c379; }
+    .gk .c { color: #d19a66; } .gk .m { color: #7f848e; } .gk .o { color: #56b6c2; } .gk .p { color: #abb2bf; }
+    .gk-start { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--gk-dim); font-size: 13px; }
+    .gk-start h3 { margin: 0; font-size: 20px; font-weight: 400; color: var(--gk-text); }
+    .gk-start p { margin: 0 0 12px; }
+    .gk-tip { width: min(360px, 90%); display: flex; justify-content: space-between; }
+    .gk-tip b { font-weight: 400; color: var(--gk-text); }
+
+    /* Terminal: no header, under the editor. */
+    .gk-term { height: 260px; flex: none; border-top: 1px solid var(--gk-border); background: var(--gk-bar); overflow: auto; padding: 4px 8px; font: 13px/20px var(--gk-mono); color: var(--gk-text); white-space: pre-wrap; cursor: text; }
+    .gk-term .in { display: flex; }
+    .gk-term input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--gk-text); font: inherit; padding: 0; caret-color: #61afef; }
+    .gk-term .e { color: var(--gk-err); } .gk-term .ok { color: var(--gk-added); } .gk-term .d { color: var(--gk-dim); } .gk-term .pr { color: var(--gk-added); }
+
+    /* AI panel. */
+    .gk-ai { width: 420px; flex: none; background: var(--gk-panel); border-left: 1px solid var(--gk-border); display: flex; flex-direction: column; font-size: 13px; }
+    .gk-msgs { flex: 1; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+    .gk-msgs code { font-family: var(--gk-mono); font-size: 12px; color: var(--gk-warn); }
+    .gk-user { background: var(--gk-bubble); border-radius: 6px; padding: 8px; }
+    .gk-under { margin-top: -6px; }
+    .gk-notice { font-size: 12px; color: var(--gk-dim); }
+    .gk-notice .gk-dl { font-size: 12px; color: var(--gk-accent); }
+    .gk-suggest { width: 100%; padding: 8px; border-radius: 6px; border: 1px dashed #3a3d44 !important; color: var(--gk-soft) !important; font-size: 12px !important; }
+    .gk-suggest:hover { border-color: var(--gk-accent) !important; color: var(--gk-text) !important; }
+    .gk-card { border: 1px solid var(--gk-border); border-radius: 6px; background: var(--gk-block); overflow: hidden; }
+    .gk-card.ask { border-color: var(--gk-accent); }
+    .gk-card .h { display: flex; justify-content: space-between; gap: 12px; padding: 4px 8px; border-bottom: 1px solid var(--gk-border); font-size: 11px; color: var(--gk-dim); white-space: nowrap; }
+    .gk-card .h span:first-child { overflow: hidden; text-overflow: ellipsis; }
+    .gk-card .b { padding: 4px 8px; font: 12px/18px var(--gk-mono); white-space: pre; overflow-x: auto; }
+    .gk-card .o { padding: 0 8px 4px; font: 11px/16px var(--gk-mono); color: var(--gk-dim); white-space: pre-wrap; }
+    .gk-card .d { padding: 4px 0; font: 12px/18px var(--gk-mono); white-space: pre; overflow-x: auto; }
+    .gk-card .d div { padding: 0 8px; }
+    .gk-card .d .ad { background: #3fb95026; }
+    .gk-foot { flex: none; padding: 12px; border-top: 1px solid var(--gk-border); display: flex; flex-direction: column; gap: 8px; }
+    .gk-working { font-size: 12px; color: var(--gk-dim); display: flex; gap: 12px; }
+    .gk-ask { height: 96px; padding: 8px; border-radius: 6px; border: 1px solid var(--gk-border); background: var(--gk-input); color: var(--gk-text); font: 13px/20px var(--gk-mono); resize: none; outline: 0; }
+    .gk-ask::placeholder { color: #5c6370; }
+    .gk-ask:focus { border-color: #3d4a5c; }
+    .gk-typing::after { content: "▍"; color: var(--gk-accent); animation: gk-blink 1s steps(1) infinite; }
+    @keyframes gk-blink { 50% { opacity: 0; } }
+
+    /* Status bar: switches are plain text, on #d7dae0, off #7f848e. */
+    .gk-status { height: 24px; flex: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 12px; background: var(--gk-bar); border-top: 1px solid var(--gk-border); color: var(--gk-status); font-size: 12px; white-space: nowrap; overflow: hidden; }
+    .gk-grp { display: flex; align-items: center; gap: 16px; min-width: 0; overflow: hidden; }
+    .gk-sw { color: var(--gk-dim); }
+    .gk-sw.on { color: var(--gk-text); }
+    .gk-sw:hover, .gk-branch:hover { color: var(--gk-accent); }
+    .gk-path { overflow: hidden; text-overflow: ellipsis; }
+
+    /* Go to File and the command palette (picker.rs). */
+    .gk-veil { position: absolute; inset: 28px 0 0; z-index: 20; }
+    .gk-pal { position: absolute; top: 72px; left: 50%; transform: translateX(-50%); width: min(560px, calc(100% - 24px)); background: var(--gk-popup); border: 1px solid var(--gk-popup-border); border-radius: 6px; box-shadow: 0 10px 15px -3px rgba(0,0,0,.4), 0 4px 6px -4px rgba(0,0,0,.4); overflow: hidden; font-size: 13px; }
+    .gk-pal input { display: block; width: 100%; height: 36px; padding: 8px 12px; border: 0; border-bottom: 1px solid var(--gk-popup-border); background: var(--gk-input); color: var(--gk-text); font: 13px var(--gk-mono); outline: 0; }
+    .gk-pal input::placeholder { color: #5c6370; }
+    .gk-pal .list { max-height: 312px; overflow: auto; }
+    .gk-pal .it { height: 26px; display: flex; align-items: center; padding: 0 12px; white-space: nowrap; cursor: pointer; }
+    .gk-pal .it.on { background: var(--gk-sel); }
+    .gk-pal .it .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .gk-pal .it .dir { color: var(--gk-dim); margin-left: 8px; overflow: hidden; text-overflow: ellipsis; }
+    .gk-pal .it .key { color: var(--gk-dim); padding-left: 12px; }
+    .gk-pal .it b { color: var(--gk-accent); font-weight: 400; }
+    .gk-pal .none { height: 26px; display: flex; align-items: center; padding: 0 12px; color: var(--gk-dim); }
+
+    .gk-toast { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); max-width: calc(100% - 24px); background: var(--gk-popup); border: 1px solid var(--gk-popup-border); border-radius: 6px; color: var(--gk-text); padding: 8px 12px; font-size: 12px; z-index: 30; opacity: 0; transition: opacity .2s; pointer-events: none; }
+    .gk-toast.show { opacity: 1; }
+
+    @media (max-width: 1180px) {
+      .gk-ai { width: 340px; }
+      .gk-side { width: 220px; }
     }
-
-    .palette-kbd {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-dim);
-      background-color: #26272b;
-      padding: 2px 6px;
-      border-radius: 4px;
+    @media (max-width: 900px) {
+      .gk-ai { width: 300px; }
+      .gk-side { width: 200px; }
+    }
+    /* On a phone the side bar and the AI panel come over the editor. */
+    @media (max-width: 760px) {
+      .gk { height: 600px; width: calc(100vw - 32px); margin-left: calc(50% - 50vw + 16px); }
+      .gk-side, .gk-ai { position: absolute; top: 0; bottom: 0; z-index: 10; width: 100%; border: 0; }
+      .gk-side { left: 0; }
+      .gk-ai { right: 0; }
+      .gk-term { height: 200px; }
+      .gk-narrow-hide { display: none; }
+      .gk-title { padding: 0 64px; }
     }
 
     /* Caption below editor */
@@ -1335,26 +819,7 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
-    .anim-ready .assistant-panel:not(.is-hidden) {
-      transform: scaleY(0.12);
-      opacity: 0;
-      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1) 700ms,
-                  opacity 220ms ease 700ms;
-    }
-    .anim-ready.is-loaded .assistant-panel:not(.is-hidden) {
-      transform: scaleY(1);
-      opacity: 1;
-    }
 
-    .anim-ready .assistant-messages .ai-msg-init {
-      opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 240ms ease, transform 240ms ease;
-    }
-    .anim-ready.is-loaded .assistant-messages .ai-msg-init:nth-child(1) { transition-delay: 860ms; opacity: 1; transform: translateY(0); }
-    .anim-ready.is-loaded .assistant-messages .ai-msg-init:nth-child(2) { transition-delay: 940ms; opacity: 1; transform: translateY(0); }
-    .anim-ready.is-loaded .assistant-messages .ai-msg-init:nth-child(3) { transition-delay: 1020ms; opacity: 1; transform: translateY(0); }
-    .anim-ready.is-loaded .assistant-messages .ai-msg-init:nth-child(4) { transition-delay: 1100ms; opacity: 1; transform: translateY(0); }
 
     /* Scroll reveals */
     .anim-ready .release-rule {
@@ -1400,14 +865,11 @@
         transition-duration: 0.01ms !important;
         transition-delay: 0ms !important;
       }
-      .file-row { transition: background-color 120ms ease !important; }
       .file-name { transition: color 120ms ease !important; }
       .anim-ready .hero-title,
       .anim-ready .hero-repo,
       .anim-ready .star-btn,
       .anim-ready .editor-shell,
-      .anim-ready .assistant-panel,
-      .anim-ready .ai-msg-init,
       .anim-ready .release-rule,
       .anim-ready .release-status-value,
       .anim-ready .roadmap-row-rule,
@@ -1418,20 +880,7 @@
     }
 
     /* ==================== RESPONSIVE ==================== */
-    .editor-main:has(.assistant-panel:not(.is-hidden)) .file-content-wrap {
-      max-width: min(390px, calc(100% - 285px));
-    }
     @media (max-width: 1180px) {
-      .editor-main:has(.assistant-panel:not(.is-hidden)) .file-content-wrap {
-        max-width: 390px;
-        margin-bottom: 20px;
-      }
-      .editor-main .assistant-panel {
-        position: static;
-        width: 100%;
-        height: 380px;
-        margin-top: 12px;
-      }
       .measure {
         max-width: calc(100% - 72px);
       }
@@ -1439,9 +888,6 @@
         font-size: 58px;
         line-height: 66px;
         letter-spacing: -2.4px;
-      }
-      .editor-main {
-        padding: 24px 40px;
       }
       .release-grid {
         gap: 64px;
@@ -1466,13 +912,6 @@
       .follow-title {
         font-size: 28px;
         line-height: 34px;
-      }
-      .editor-sidebar {
-        width: 210px;
-      }
-      .assistant-panel {
-        width: 280px;
-        right: 20px;
       }
       .footer-brand {
         height: 360px;
@@ -1510,45 +949,6 @@
         line-height: 42px;
         letter-spacing: -1.3px;
         white-space: normal;
-      }
-      .editor-workspace {
-        flex-direction: column;
-      }
-      .editor-sidebar {
-        width: 100%;
-        border-right: none;
-        border-bottom: 1px solid #26272b;
-        padding: 10px;
-      }
-      .sidebar-slider {
-        display: none;
-      }
-      .sidebar-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-      }
-      .file-row {
-        width: auto;
-        height: 34px;
-        padding: 4px 10px;
-      }
-      .file-row.is-active {
-        background-color: var(--row-active-bg);
-        border: 1px solid var(--row-active-border);
-      }
-      .editor-main {
-        padding: 20px;
-      }
-      .file-content-wrap {
-        max-width: 100%;
-        margin-bottom: 20px;
-      }
-      .assistant-panel {
-        position: static;
-        width: 100%;
-        height: 380px;
-        margin-top: 12px;
       }
       .release-grid {
         grid-template-columns: 1fr;
@@ -1595,7 +995,7 @@
       <a href="https://github.com/bervinov/geckon-ide" target="_blank" rel="noopener noreferrer" class="topbar-center">github.com/bervinov/geckon-ide</a>
       <nav class="topbar-right" aria-label="Primary">
         <a href="#editor-window" class="topbar-link" data-open-file="README.md">Docs</a>
-        <a href="#editor-window" class="topbar-link" data-open-file="CHANGELOG.md">Changelog</a>
+        <a href="#editor-window" class="topbar-link" data-open-file="ROADMAP.md">Roadmap</a>
       </nav>
     </header>
 
@@ -1616,353 +1016,79 @@
 
     <!-- ==================== EDITOR WINDOW ==================== -->
     <div class="measure">
-      <div class="editor-shell" id="editor-window" role="application" aria-label="geckon interactive code editor">
-        <!-- Title Bar -->
-        <div class="editor-titlebar">
-          <div class="titlebar-left">
-            <button class="titlebar-icon-btn git-tint" id="btn-git-open" title="Open git" aria-label="Open git file">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="6" y1="3" x2="6" y2="15"/>
-                <circle cx="18" cy="6" r="3"/>
-                <circle cx="6" cy="18" r="3"/>
-                <path d="M18 9a9 9 0 0 1-9 9"/>
-              </svg>
-            </button>
-            <button class="titlebar-icon-btn git-tint" id="btn-sync" title="Sync repository" aria-label="Sync repository">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
-                <polyline points="21 3 21 9 15 9"/>
-              </svg>
-            </button>
-          </div>
-          <div class="titlebar-center">geckon-ide</div>
-          <div class="titlebar-right">
-            <button class="titlebar-icon-btn" id="btn-palette-open" title="Command Palette (Shift+Cmd+P)" aria-label="Open Command Palette">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                <polyline points="14 2 14 8 20 8"/>
-                <line x1="12" y1="18" x2="12" y2="12"/>
-                <line x1="9" y1="15" x2="15" y2="15"/>
-              </svg>
-            </button>
-            <button class="titlebar-icon-btn" id="btn-toggle-ai" title="Toggle AI Assistant (Cmd+L)" aria-label="Toggle AI Assistant">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                <circle cx="12" cy="12" r="3"/>
-              </svg>
-            </button>
-            <button class="titlebar-icon-btn" id="btn-toggle-term-top" title="Toggle Terminal" aria-label="Toggle Terminal">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="8" y1="6" x2="21" y2="6"/>
-                <line x1="8" y1="12" x2="21" y2="12"/>
-                <line x1="8" y1="18" x2="21" y2="18"/>
-                <line x1="3" y1="6" x2="3.01" y2="6"/>
-                <line x1="3" y1="12" x2="3.01" y2="12"/>
-                <line x1="3" y1="18" x2="3.01" y2="18"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Workspace -->
-        <div class="editor-workspace">
-          <!-- Sidebar -->
-          <aside class="editor-sidebar" aria-label="Workspace files">
-            <ul class="sidebar-list" id="sidebar-list">
-              <div class="sidebar-slider" id="sidebar-slider" aria-hidden="true"></div>
-
-              <li>
-                <button class="file-row is-active" data-file="README.md">
-                  <span class="file-badge badge-neutral" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                      <polyline points="14 2 14 8 20 8"/>
-                    </svg>
-                  </span>
-                  <span class="file-name">README.md</span>
-                </button>
-              </li>
-
-              <li>
-                <button class="file-row" data-file="CHANGELOG.md">
-                  <span class="file-badge badge-neutral" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                      <polyline points="14 2 14 8 20 8"/>
-                    </svg>
-                  </span>
-                  <span class="file-name">CHANGELOG.md</span>
-                </button>
-              </li>
-
-              <li>
-                <button class="file-row" data-file="features">
-                  <span class="file-badge badge-green" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="3" y="3" width="7" height="7" rx="1"/>
-                      <rect x="14" y="3" width="7" height="7" rx="1"/>
-                      <rect x="14" y="14" width="7" height="7" rx="1"/>
-                      <rect x="3" y="14" width="7" height="7" rx="1"/>
-                    </svg>
-                  </span>
-                  <span class="file-name">features</span>
-                </button>
-              </li>
-
-              <li>
-                <button class="file-row" data-file="assistant">
-                  <span class="file-badge badge-blue" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="4" y="8" width="16" height="12" rx="2"/>
-                      <line x1="12" y1="8" x2="12" y2="4"/>
-                      <circle cx="9" cy="14" r="1"/>
-                      <circle cx="15" cy="14" r="1"/>
-                    </svg>
-                  </span>
-                  <span class="file-name">assistant</span>
-                </button>
-              </li>
-
-              <li>
-                <button class="file-row" data-file="editor">
-                  <span class="file-badge badge-amber" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="3" y="4" width="18" height="16" rx="2"/>
-                      <line x1="12" y1="4" x2="12" y2="20"/>
-                    </svg>
-                  </span>
-                  <span class="file-name">editor</span>
-                </button>
-              </li>
-
-              <li>
-                <button class="file-row" data-file="git">
-                  <span class="file-badge badge-pink" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                      <circle cx="12" cy="12" r="9"/>
-                      <path d="M12 3a14 14 0 0 0 0 18"/>
-                      <path d="M12 3a14 14 0 0 1 0 18"/>
-                    </svg>
-                  </span>
-                  <span class="file-name">git</span>
-                </button>
-              </li>
-
-              <li>
-                <button class="file-row" data-file="ROADMAP.md">
-                  <span class="file-badge badge-yellow" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="5" y="11" width="14" height="10" rx="2"/>
-                      <path d="M8 11V7a4 4 0 0 1 7.5-2"/>
-                    </svg>
-                  </span>
-                  <span class="file-name">ROADMAP.md</span>
-                </button>
-              </li>
-
-              <li>
-                <button class="file-row" data-file="LICENSE.md">
-                  <span class="file-badge badge-neutral" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                      <circle cx="12" cy="12" r="9" stroke-dasharray="4 3"/>
-                    </svg>
-                  </span>
-                  <span class="file-name">LICENSE.md</span>
-                </button>
-              </li>
-
-              <li>
-                <button class="file-row" data-file="More…">
-                  <span class="file-badge badge-neutral" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="13 17 18 12 13 7"/>
-                      <polyline points="6 17 11 12 6 7"/>
-                    </svg>
-                  </span>
-                  <span class="file-name">More…</span>
-                  <span class="file-row-chevron" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="13 17 18 12 13 7"/>
-                      <polyline points="6 17 11 12 6 7"/>
-                    </svg>
-                  </span>
-                </button>
-              </li>
-            </ul>
+      <div class="gk editor-shell" id="editor-window" role="application" aria-label="geckon's window, drawn in the browser">
+        <div class="gk-title"><span class="gk-lights" aria-hidden="true"><i></i><i></i><i></i></span><span id="gk-wtitle">README.md — tour — geckon</span></div>
+        <div class="gk-body">
+          <aside class="gk-side" id="gk-side" aria-label="Side bar">
+            <div class="gk-pane" data-pane="files">
+              <div class="gk-head"><span>tour</span></div>
+              <div class="gk-rows" id="gk-rows"></div>
+            </div>
+            <div class="gk-pane" data-pane="tests" hidden>
+              <div class="gk-head"><span id="gk-th">Not run yet</span><button class="gk-link" id="gk-run" type="button">Run</button></div>
+              <div class="gk-list" id="gk-tests"></div>
+            </div>
+            <div class="gk-pane" data-pane="problems" hidden>
+              <div class="gk-head"><span id="gk-ph">No problems</span><button class="gk-link" id="gk-errors-only" type="button">Errors only</button></div>
+              <div class="gk-list" id="gk-probs"></div>
+            </div>
           </aside>
-
-          <!-- Main Editor Area -->
-          <main class="editor-main">
-            <div class="theme-header">
-              <div class="theme-swatch" aria-hidden="true"></div>
-              <span class="theme-label">geckon Dark</span>
-            </div>
-
-            <div class="file-content-wrap" id="file-content" aria-live="polite">
-              <div class="code-comment">The following may change before release.</div>
-              <h2 class="md-h1"># geckon</h2>
-              <p class="md-p">geckon is a native code editor for macOS with an AI assistant built in. It is open source under the <span class="code-mit">MIT license</span>.</p>
-              <p class="md-p">geckon is written in <span class="code-type">Rust</span> on top of <span class="code-type">GPUI</span> — the same framework Zed is built on — and drawn by the GPU.</p>
-            </div>
-
-            <!-- Docked Assistant Panel -->
-            <section class="assistant-panel" id="assistant-panel" aria-label="AI Assistant">
-              <div class="assistant-header">
-                <span class="ai-badge">AI</span>
-                <span class="ai-title">Assistant</span>
-                <button class="ai-header-action" id="btn-ai-clear" title="Reset conversation" aria-label="Reset conversation">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="8" y1="6" x2="21" y2="6"/>
-                    <line x1="8" y1="12" x2="21" y2="12"/>
-                    <line x1="8" y1="18" x2="21" y2="18"/>
-                    <line x1="3" y1="6" x2="3.01" y2="6"/>
-                    <line x1="3" y1="12" x2="3.01" y2="12"/>
-                    <line x1="3" y1="18" x2="3.01" y2="18"/>
-                  </svg>
-                </button>
-              </div>
-
-              <div class="assistant-messages" id="assistant-messages">
-                <div class="ai-msg-user ai-msg-init">Refactor nudge_animation to use easing</div>
-
-                <div class="ai-msg ai-msg-init">
-                  <div>Let me look at the current implementation.</div>
-                  <div class="ai-chips">
-                    <span class="ai-chip">
-                      <span class="chip-sparkle" aria-hidden="true">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/>
-                          <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/>
-                        </svg>
-                      </span>
-                      Read
-                    </span>
+          <div class="gk-centre">
+            <div class="gk-tabs" id="gk-tabs"></div>
+            <div class="gk-ed">
+              <div class="gk-scroll" id="gk-scroll">
+                <div class="gk-inner">
+                  <div class="gk-gutter" id="gk-gutter"></div>
+                  <div class="gk-code">
+                    <pre class="gk-hl" id="gk-hl"></pre>
+                    <textarea class="gk-src" id="gk-src" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Editor"></textarea>
                   </div>
-                  <div>I'll add an ease-out curve and respect the reduced motion preference.</div>
                 </div>
-
-                <div class="ai-msg ai-msg-init">
-                  <div class="ai-chips">
-                    <span class="ai-chip">
-                      <span class="chip-git" aria-hidden="true">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                          <line x1="6" y1="3" x2="6" y2="15"/>
-                          <circle cx="18" cy="6" r="3"/>
-                          <circle cx="6" cy="18" r="3"/>
-                          <path d="M18 9a9 9 0 0 1-9 9"/>
-                        </svg>
-                      </span>
-                      Edit
-                    </span>
-                    <span class="ai-chip">
-                      <span class="chip-git" aria-hidden="true">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-6l-2-2H5a2 2 0 0 0-2 2z"/>
-                        </svg>
-                      </span>
-                      Edit
-                    </span>
-                  </div>
-                  <div>Done. The nudge eases out over 180 ms and is skipped when the user prefers reduced motion.</div>
-                </div>
-
-                <div class="ai-msg-user ai-msg-init">Nice, commit that.</div>
               </div>
-
-              <form class="assistant-composer" id="assistant-form">
-                <span class="composer-attach" aria-hidden="true" title="Demo: no model is called">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
-                  </svg>
-                </span>
-                <input type="text" class="composer-input" id="assistant-input" placeholder="Ask AI… (a demo)" title="A demo: no model is called" autocomplete="off" aria-label="Ask AI Assistant" />
-                <button type="submit" class="composer-send" aria-label="Send message">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"/>
-                    <polyline points="12 5 19 12 12 19"/>
-                  </svg>
-                </button>
-              </form>
-            </section>
-          </main>
-        </div>
-
-        <!-- Terminal Drawer -->
-        <section class="terminal-drawer" id="terminal-drawer" aria-label="Integrated Terminal">
-          <div class="terminal-header">
-            <div class="terminal-tabs">
-              <span class="terminal-tab">zsh — geckon-ide</span>
-              <span class="terminal-plus" aria-hidden="true">+</span>
+              <div class="gk-start" id="gk-start" hidden>
+                <h3>No file is open</h3>
+                <p>Pick a file in the list, or:</p>
+                <div class="gk-tip"><span>Go to File</span><b>⌘P</b></div>
+                <div class="gk-tip"><span>Find in Files</span><b>⇧⌘F</b></div>
+                <div class="gk-tip"><span>Toggle AI Panel</span><b>⌘L</b></div>
+                <div class="gk-tip"><span>Show Source Control</span><b>⌃⇧G</b></div>
+                <div class="gk-tip"><span>Toggle Terminal</span><b>⌃`</b></div>
+                <div class="gk-tip"><span>Open Settings</span><b>⌘,</b></div>
+                <div class="gk-tip"><span>Every command, by name</span><b>⇧⌘P</b></div>
+              </div>
             </div>
-            <div class="terminal-actions">
-              <button id="btn-term-clear" title="Clear terminal" aria-label="Clear terminal">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="3 6 5 6 21 6"/>
-                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
-                  <path d="M10 11v6"/>
-                  <path d="M14 11v6"/>
-                </svg>
-              </button>
-              <button id="btn-term-close" title="Close terminal" aria-label="Close terminal">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="7" height="7" rx="1"/>
-                  <rect x="14" y="3" width="7" height="7" rx="1"/>
-                  <rect x="14" y="14" width="7" height="7" rx="1"/>
-                  <rect x="3" y="14" width="7" height="7" rx="1"/>
-                </svg>
-              </button>
+            <div class="gk-term" id="gk-term" hidden></div>
+          </div>
+          <aside class="gk-ai" id="gk-ai" aria-label="AI panel">
+            <div class="gk-head"><span>AI  ·  claude-opus-5-5</span><span class="gk-links"><button class="gk-dl" id="gk-key" type="button">API key</button><button class="gk-dl" id="gk-newchat" type="button">New chat</button></span></div>
+            <div class="gk-msgs" id="gk-msgs"></div>
+            <div class="gk-foot">
+              <div class="gk-working" id="gk-working" hidden><span id="gk-working-text">Working…</span><button class="gk-dl" id="gk-stop" type="button">Stop</button></div>
+              <textarea class="gk-ask" id="gk-ask" placeholder="Ask about this file, or ask for a change…" aria-label="Message the assistant"></textarea>
             </div>
-          </div>
-          <div class="terminal-body" id="terminal-body">
-            <div class="term-line">geckon terminal (macOS · Rust/GPUI). Type <span class="code-fn">help</span>, <span class="code-fn">ls</span>, <span class="code-fn">git status</span>, or <span class="code-fn">cargo test</span>.</div>
-            <form class="term-input-row" id="terminal-form">
-              <span class="term-prompt-label">geckon-ide (main) %</span>
-              <input type="text" class="term-input" id="terminal-input" autocomplete="off" spellcheck="false" aria-label="Terminal command input" />
-            </form>
-          </div>
-        </section>
-
-        <!-- Status Bar -->
-        <div class="editor-statusbar">
-          <div class="statusbar-left">
-            <span class="status-paw" aria-hidden="true">
-              <img src="images/logo-96.png" width="18" height="18" alt="" style="display:block">
-            </span>
-            <span class="status-branch">main</span>
-          </div>
-          <div class="statusbar-right">
-            <button class="status-icon-btn" id="btn-toggle-term-status" title="Toggle Terminal" aria-label="Toggle Terminal">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="16" rx="2"/>
-                <line x1="12" y1="4" x2="12" y2="20"/>
-              </svg>
-            </button>
-            <span class="status-icon-btn" title="0 warnings" aria-label="0 warnings">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-                <line x1="12" y1="9" x2="12" y2="13"/>
-                <line x1="12" y1="17" x2="12.01" y2="17"/>
-              </svg>
-            </span>
-            <span class="status-icon-btn" title="0 errors" aria-label="0 errors">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"/>
-                <line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/>
-              </svg>
-            </span>
-            <span class="status-icon-btn" title="Notifications" aria-label="Notifications">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-              </svg>
-            </span>
-          </div>
+          </aside>
         </div>
+        <footer class="gk-status">
+          <div class="gk-grp">
+            <button class="gk-sw" id="gk-sw-files" type="button">Files</button>
+            <span class="gk-branch" id="gk-branch">⎇ main</span>
+            <span class="gk-path" id="gk-path"></span>
+          </div>
+          <div class="gk-grp">
+            <span class="gk-narrow-hide" id="gk-pos"></span>
+            <button class="gk-sw gk-narrow-hide" id="gk-sw-problems" type="button">Problems</button>
+            <button class="gk-sw" id="gk-sw-tests" type="button">Tests</button>
+            <button class="gk-sw gk-narrow-hide" id="gk-sw-debug" type="button">Debug</button>
+            <button class="gk-sw" id="gk-sw-term" type="button">Terminal</button>
+            <button class="gk-sw" id="gk-sw-ai" type="button">AI</button>
+          </div>
+        </footer>
+        <div class="gk-toast" id="gk-toast" role="status"></div>
       </div>
 
       <!-- Caption & Scroll Cue -->
       <div class="editor-caption">
-        <p>The home page itself is a geckon editor. Click around — every file opens.</p>
+        <p>This is geckon’s window, drawn in your browser. Every file opens, and the editor is real.</p>
         <p>Then press <button type="button" class="kbd-trigger" id="caption-kbd">Shift ⌘ P</button>.</p>
         <a href="#release-status" class="scroll-cue">
           <span class="scroll-cue-arrow" aria-hidden="true">
@@ -1999,8 +1125,8 @@
               </svg>
             </span>
           </p>
-          <a href="#editor-window" class="changelog-link" data-open-file="CHANGELOG.md">
-            <span>View full changelog</span>
+          <a href="#editor-window" class="changelog-link" data-open-file="ROADMAP.md">
+            <span>Read the roadmap</span>
             <span class="changelog-arrow" aria-hidden="true">→</span>
           </a>
         </div>
@@ -2014,7 +1140,7 @@
         <h2 class="follow-title">Follow us</h2>
         <div class="follow-links">
           <a href="https://github.com/bervinov/geckon-ide" target="_blank" rel="noopener noreferrer">Github</a>
-          <a href="#editor-window" data-open-file="CHANGELOG.md">Changelog</a>
+          <a href="#editor-window" data-open-file="ROADMAP.md">Roadmap</a>
           <a href="https://github.com/bervinov/geckon-ide/issues" target="_blank" rel="noopener noreferrer">Issues</a>
         </div>
       </div>
@@ -2097,17 +1223,8 @@
     </footer>
   </div>
 
-  <!-- Command Palette -->
-  <div class="palette-backdrop" id="palette-backdrop" role="dialog" aria-modal="true" aria-label="Command Palette">
-    <div class="palette-box">
-      <div class="palette-input-wrap">
-        <span class="code-fn" style="font-family: var(--font-mono); font-size: 13px;">&gt;</span>
-        <input type="text" class="palette-input" id="palette-input" placeholder="Type a command or file name…" autocomplete="off" />
-      </div>
-      <div class="palette-list" id="palette-list"></div>
-    </div>
-  </div>
-
+  <script src="docs.js"></script>
+  <script src="app.js"></script>
   <script>
     (function () {
       'use strict';
@@ -2120,370 +1237,14 @@
         });
       });
 
-      // ==================== FILE CONTENTS ====================
-      var FILES = {
-        'README.md': {
-          wide: false,
-          html:
-            '<div class="code-comment">The following may change before release.</div>' +
-            '<h2 class="md-h1"># geckon</h2>' +
-            '<p class="md-p">geckon is a native code editor for macOS with an AI assistant built in. It is open source under the <span class="code-mit">MIT license</span>.</p>' +
-            '<p class="md-p">geckon is written in <span class="code-type">Rust</span> on top of <span class="code-type">GPUI</span> — the same framework Zed is built on — and drawn by the GPU.</p>'
-        },
-        'CHANGELOG.md': {
-          wide: false,
-          html:
-            '<div class="code-comment">// Pre-release development log</div>' +
-            '<h2 class="md-h1"># Changelog</h2>' +
-            '<p class="md-p"><span class="code-keyword">Unreleased</span> — Active development on <span class="code-fn">github.com/bervinov/geckon-ide</span>.</p>' +
-            '<ul class="md-list">' +
-            '<li><span class="code-builtin">+</span> Native macOS workspace on Rust + GPUI</li>' +
-            '<li><span class="code-builtin">+</span> Built-in AI assistant with tool use &amp; Cmd-K inline edit</li>' +
-            '<li><span class="code-builtin">+</span> Language servers, LLDB debugger, test runners &amp; git graph</li>' +
-            '</ul>' +
-            '<p class="md-p code-comment">Not released yet: there is no download and no signed build.</p>'
-        },
-        'features': {
-          wide: false,
-          html:
-            '<div class="code-comment">// What ships in geckon</div>' +
-            '<h2 class="md-h1"># Features</h2>' +
-            '<ul class="md-list">' +
-            '<li><span class="code-type">Native GPU</span> — Written in Rust on GPUI for macOS</li>' +
-            '<li><span class="code-fn">AI Assistant</span> — Chat with tools, change review, Cmd-K, checkpoints</li>' +
-            '<li><span class="code-builtin">Editor</span> — Multi-cursor, two panes, 32 themes, 14 tree-sitter grammars</li>' +
-            '<li><span class="code-keyword">Git</span> — Side-by-side diff, branch graph, interactive rebase, stash</li>' +
-            '<li><span class="code-str">Tools</span> — LLDB debugger, integrated terminal, test runners</li>' +
-            '</ul>'
-        },
-        'assistant': {
-          wide: false,
-          html:
-            '<div class="code-comment">// Cmd-L to toggle · Cmd-K for inline edit</div>' +
-            '<h2 class="md-h1"># AI Assistant</h2>' +
-            '<p class="md-p">Bring your own <span class="code-type">Claude</span> API key. Chat with tools that read, edit and create files, search, and run commands after you allow them.</p>' +
-            '<ul class="md-list">' +
-            '<li><span class="code-fn">Context</span> — Sees problems list, go to definition, references &amp; debugger</li>' +
-            '<li><span class="code-builtin">Tests</span> — Runs tests and reads their failures</li>' +
-            '<li><span class="code-keyword">Safety</span> — Change-by-change review &amp; checkpoints</li>' +
-            '</ul>'
-        },
-        'editor': {
-          wide: false,
-          html:
-            '<div class="code-comment">// Menlo 13px · geckon Dark</div>' +
-            '<h2 class="md-h1"># Editor</h2>' +
-            '<p class="md-p">Multiple cursors, folding, find &amp; replace, search in files, two panes, snippets, and <span class="code-type">32 themes</span>.</p>' +
-            '<ul class="md-list">' +
-            '<li><span class="code-fn">LSP</span> — Rust, Go, C/C++, Python, TypeScript (completion, hover, rename, references, formatting, quick fixes)</li>' +
-            '<li><span class="code-builtin">Syntax</span> — Tree-sitter colours for 14 languages</li>' +
-            '<li><span class="code-str">Debug &amp; Test</span> — LLDB debugger; Cargo, Go, pytest, Jest, node --test</li>' +
-            '</ul>'
-        },
-        'git': {
-          wide: false,
-          html:
-            '<div class="code-comment">// Branch: main</div>' +
-            '<h2 class="md-h1"># Git</h2>' +
-            '<p class="md-p">Full version control built into the workspace:</p>' +
-            '<ul class="md-list">' +
-            '<li><span class="code-builtin">Stage</span> — Changes, side-by-side diff, commit, stash</li>' +
-            '<li><span class="code-fn">Branches</span> — Branch graph, push, pull, fetch, blame, history</li>' +
-            '<li><span class="code-keyword">History</span> — Merge conflicts, rebase &amp; interactive rebase</li>' +
-            '</ul>'
-        },
-        'ROADMAP.md': {
-          wide: false,
-          html:
-            '<div class="code-comment">// ide.geckon.io</div>' +
-            '<h2 class="md-h1"># Roadmap</h2>' +
-            '<ul class="md-list">' +
-            '<li><span class="code-builtin">[done]</span>    Editor, AI assistant, terminal, git, debugger, tests</li>' +
-            '<li><span class="code-builtin">[done]</span>    Themes, snippets, branch graph, interactive rebase</li>' +
-            '<li><span class="code-type">[planned]</span> A trial of the assistant with a real model</li>' +
-            '<li><span class="code-type">[planned]</span> Signing, notarisation, updates, a download</li>' +
-            '<li><span class="code-comment">[not planned]</span> Extensions, collaboration, remote development</li>' +
-            '</ul>'
-        },
-        'LICENSE.md': {
-          wide: false,
-          html:
-            '<h2 class="md-h1"># <span class="code-mit">MIT License</span></h2>' +
-            '<p class="md-p">Copyright (c) 2026 Vadim Bervinov</p>' +
-            '<p class="md-p code-comment">Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files, to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software.</p>'
-        },
-        'More…': {
-          wide: false,
-          html:
-            '<div class="code-comment">// Keyboard shortcuts</div>' +
-            '<h2 class="md-h1"># Shortcuts &amp; Links</h2>' +
-            '<ul class="md-list">' +
-            '<li><span class="code-fn">Shift-Cmd-P</span> — Command Palette</li>' +
-            '<li><span class="code-fn">Cmd-P</span>       — Go to File</li>' +
-            '<li><span class="code-fn">Cmd-L</span>       — Toggle AI Assistant</li>' +
-            '<li><span class="code-fn">Cmd-K</span>       — Inline AI Edit</li>' +
-            '</ul>' +
-            '<p class="md-p">Repo: <span class="code-str">github.com/bervinov/geckon-ide</span></p>'
-        }
-      };
-
-      // ==================== SIDEBAR & FILE SWITCHING ====================
-      var fileRows = Array.prototype.slice.call(document.querySelectorAll('.file-row'));
-      var slider = document.getElementById('sidebar-slider');
-      var fileContentEl = document.getElementById('file-content');
-      var currentFile = 'README.md';
-
-      function moveSliderToRow(row) {
-        if (!slider || !row) return;
-        slider.style.transform = 'translateY(' + row.offsetTop + 'px)';
-      }
-
-      function openFile(name) {
-        if (!FILES[name]) return;
-        currentFile = name;
-        fileRows.forEach(function (row) {
-          var isMatch = row.getAttribute('data-file') === name;
-          row.classList.toggle('is-active', isMatch);
-          if (isMatch) moveSliderToRow(row);
-        });
-
-        fileContentEl.classList.add('is-fading');
-        setTimeout(function () {
-          fileContentEl.innerHTML = FILES[name].html;
-          fileContentEl.classList.toggle('is-wide', !!FILES[name].wide);
-          fileContentEl.classList.remove('is-fading');
-        }, 120);
-      }
-
-      fileRows.forEach(function (row) {
-        row.addEventListener('click', function () {
-          openFile(row.getAttribute('data-file'));
-        });
-      });
-
-      // External links that open a file in the editor
+      // Links on the page that open a file in the window, and the palette.
       document.querySelectorAll('[data-open-file]').forEach(function (link) {
         link.addEventListener('click', function () {
-          var target = link.getAttribute('data-open-file');
-          if (target) openFile(target);
+          if (window.geckon) window.geckon.open(link.getAttribute('data-open-file'));
         });
       });
-
-      var btnGitOpen = document.getElementById('btn-git-open');
-      if (btnGitOpen) btnGitOpen.addEventListener('click', function () { openFile('git'); });
-
-      // Position slider initially
-      moveSliderToRow(document.querySelector('.file-row.is-active'));
-
-      // ==================== AI ASSISTANT ====================
-      var aiPanel = document.getElementById('assistant-panel');
-      var btnToggleAi = document.getElementById('btn-toggle-ai');
-      var aiForm = document.getElementById('assistant-form');
-      var aiInput = document.getElementById('assistant-input');
-      var aiMessages = document.getElementById('assistant-messages');
-      var btnAiClear = document.getElementById('btn-ai-clear');
-
-      function toggleAssistant() {
-        aiPanel.classList.toggle('is-hidden');
-        btnToggleAi.classList.toggle('is-active', !aiPanel.classList.contains('is-hidden'));
-      }
-
-      if (btnToggleAi) btnToggleAi.addEventListener('click', toggleAssistant);
-
-      var AI_REPLIES = [
-        { chip: 'Read', text: 'geckon is built in Rust on GPUI and renders directly on the GPU for native macOS speed.' },
-        { chip: 'Search', text: 'Language servers are built in for Rust, Go, C/C++, Python and TypeScript, with tree-sitter colours for 14 languages.' },
-        { chip: 'Edit', text: 'You can review every assistant edit change by change, or roll back with checkpoints at any time.' },
-        { chip: 'Test', text: 'Test runners are integrated for Cargo, Go, pytest, Jest and node --test, alongside an LLDB debugger.' }
-      ];
-      var aiReplyIdx = 0;
-
-      if (aiForm) {
-        aiForm.addEventListener('submit', function (e) {
-          e.preventDefault();
-          var val = aiInput.value.trim();
-          if (!val) return;
-
-          var userBubble = document.createElement('div');
-          userBubble.className = 'ai-msg-user';
-          userBubble.textContent = val;
-          aiMessages.appendChild(userBubble);
-          aiInput.value = '';
-          aiMessages.scrollTop = aiMessages.scrollHeight;
-
-          var reply = AI_REPLIES[aiReplyIdx % AI_REPLIES.length];
-          aiReplyIdx++;
-
-          setTimeout(function () {
-            var botMsg = document.createElement('div');
-            botMsg.className = 'ai-msg';
-            botMsg.innerHTML =
-              '<div class="ai-chips"><span class="ai-chip"><span class="chip-sparkle">✦</span> ' + reply.chip + '</span></div>' +
-              '<div>' + reply.text + '</div>';
-            aiMessages.appendChild(botMsg);
-            aiMessages.scrollTop = aiMessages.scrollHeight;
-          }, 260);
-        });
-      }
-
-      if (btnAiClear) {
-        btnAiClear.addEventListener('click', function () {
-          var extras = aiMessages.querySelectorAll(':not(.ai-msg-init)');
-          extras.forEach(function (el) { el.remove(); });
-        });
-      }
-
-      // ==================== TERMINAL ====================
-      var termDrawer = document.getElementById('terminal-drawer');
-      var termBody = document.getElementById('terminal-body');
-      var termForm = document.getElementById('terminal-form');
-      var termInput = document.getElementById('terminal-input');
-      var btnTermTop = document.getElementById('btn-toggle-term-top');
-      var btnTermStatus = document.getElementById('btn-toggle-term-status');
-      var btnTermClose = document.getElementById('btn-term-close');
-      var btnTermClear = document.getElementById('btn-term-clear');
-
-      function toggleTerminal() {
-        var open = termDrawer.classList.toggle('is-open');
-        if (btnTermTop) btnTermTop.classList.toggle('is-active', open);
-        if (btnTermStatus) btnTermStatus.classList.toggle('is-active', open);
-        if (open) termInput.focus();
-      }
-
-      if (btnTermTop) btnTermTop.addEventListener('click', toggleTerminal);
-      if (btnTermStatus) btnTermStatus.addEventListener('click', toggleTerminal);
-      if (btnTermClose) btnTermClose.addEventListener('click', toggleTerminal);
-
-      if (btnTermClear) {
-        btnTermClear.addEventListener('click', function () {
-          Array.prototype.slice.call(termBody.querySelectorAll('.term-line')).forEach(function (n) { n.remove(); });
-        });
-      }
-
-      function appendTermLine(text, isCmd) {
-        var div = document.createElement('div');
-        div.className = 'term-line' + (isCmd ? ' term-cmd' : '');
-        div.textContent = text;
-        termBody.insertBefore(div, termForm);
-        termBody.scrollTop = termBody.scrollHeight;
-      }
-
-      if (termForm) {
-        termForm.addEventListener('submit', function (e) {
-          e.preventDefault();
-          var cmd = termInput.value.trim();
-          if (!cmd) return;
-          appendTermLine('geckon-ide (main) % ' + cmd, true);
-          termInput.value = '';
-
-          if (cmd === 'help') {
-            appendTermLine('Commands: help, ls, git status, cargo test, open <file>, clear');
-          } else if (cmd === 'ls') {
-            appendTermLine('README.md  CHANGELOG.md  features  assistant  editor  git  ROADMAP.md  LICENSE.md');
-          } else if (cmd === 'git status') {
-            appendTermLine('On branch main — nothing to commit, working tree clean');
-          } else if (cmd === 'cargo test') {
-            appendTermLine('This terminal is a demo in your browser. In geckon, cargo test runs for real and the assistant reads its failures.');
-          } else if (cmd === 'clear') {
-            Array.prototype.slice.call(termBody.querySelectorAll('.term-line')).forEach(function (n) { n.remove(); });
-          } else if (cmd.indexOf('open ') === 0) {
-            var target = cmd.slice(5).trim();
-            if (FILES[target]) {
-              openFile(target);
-              appendTermLine('Opened ' + target);
-            } else {
-              appendTermLine('File not found: ' + target);
-            }
-          } else {
-            appendTermLine('Not in this demo: ' + cmd + ' (try "help")');
-          }
-        });
-      }
-
-      // ==================== COMMAND PALETTE ====================
-      var paletteBackdrop = document.getElementById('palette-backdrop');
-      var paletteInput = document.getElementById('palette-input');
-      var paletteList = document.getElementById('palette-list');
-      var btnPaletteOpen = document.getElementById('btn-palette-open');
       var captionKbd = document.getElementById('caption-kbd');
-
-      var COMMANDS = [
-        { label: 'Open README.md', kbd: 'File', action: function () { openFile('README.md'); } },
-        { label: 'Open CHANGELOG.md', kbd: 'File', action: function () { openFile('CHANGELOG.md'); } },
-        { label: 'Open features', kbd: 'File', action: function () { openFile('features'); } },
-        { label: 'Open assistant', kbd: 'File', action: function () { openFile('assistant'); } },
-        { label: 'Open editor', kbd: 'File', action: function () { openFile('editor'); } },
-        { label: 'Open git', kbd: 'File', action: function () { openFile('git'); } },
-        { label: 'Open ROADMAP.md', kbd: 'File', action: function () { openFile('ROADMAP.md'); } },
-        { label: 'Open LICENSE.md', kbd: 'File', action: function () { openFile('LICENSE.md'); } },
-        { label: 'Toggle AI Assistant', kbd: '⌘L', action: toggleAssistant },
-        { label: 'Toggle Terminal', kbd: '⌃`', action: toggleTerminal }
-      ];
-
-      function renderPalette(filter) {
-        var q = (filter || '').toLowerCase();
-        paletteList.innerHTML = '';
-        COMMANDS.filter(function (c) {
-          return c.label.toLowerCase().indexOf(q) !== -1;
-        }).forEach(function (cmd, idx) {
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'palette-item' + (idx === 0 ? ' is-selected' : '');
-          btn.innerHTML = '<span>' + cmd.label + '</span><span class="palette-kbd">' + cmd.kbd + '</span>';
-          btn.addEventListener('click', function () {
-            cmd.action();
-            closePalette();
-          });
-          paletteList.appendChild(btn);
-        });
-      }
-
-      function openPalette() {
-        paletteBackdrop.classList.add('is-open');
-        paletteInput.value = '';
-        renderPalette('');
-        paletteInput.focus();
-      }
-
-      function closePalette() {
-        paletteBackdrop.classList.remove('is-open');
-      }
-
-      if (btnPaletteOpen) btnPaletteOpen.addEventListener('click', openPalette);
-      if (captionKbd) captionKbd.addEventListener('click', openPalette);
-
-      paletteBackdrop.addEventListener('click', function (e) {
-        if (e.target === paletteBackdrop) closePalette();
-      });
-
-      paletteInput.addEventListener('input', function () {
-        renderPalette(paletteInput.value);
-      });
-
-      paletteInput.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          closePalette();
-        } else if (e.key === 'Enter') {
-          var first = paletteList.querySelector('.palette-item');
-          if (first) first.click();
-        }
-      });
-
-      document.addEventListener('keydown', function (e) {
-        var mod = e.metaKey || e.ctrlKey;
-        if (mod && e.shiftKey && e.key.toLowerCase() === 'p') {
-          e.preventDefault();
-          openPalette();
-        } else if (mod && !e.shiftKey && e.key.toLowerCase() === 'p') {
-          e.preventDefault();
-          openPalette();
-        } else if (mod && e.key.toLowerCase() === 'l') {
-          e.preventDefault();
-          toggleAssistant();
-        } else if (e.key === 'Escape' && paletteBackdrop.classList.contains('is-open')) {
-          closePalette();
-        }
-      });
+      if (captionKbd) captionKbd.addEventListener('click', function () { if (window.geckon) window.geckon.palette(); });
 
       // ==================== SCROLL REVEALS ====================
       if ('IntersectionObserver' in window) {
